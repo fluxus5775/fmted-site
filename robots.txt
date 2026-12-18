@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fluxus5775.github.io/fmted-site/sitemap.xml
