@@ -37,6 +37,18 @@
   .lead { color:var(--muted); font-size:19px; max-width:680px; margin:0 0 26px; }
   .cta { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:700; padding:14px 26px; border-radius:10px; }
   .cta:hover { background:#278a4f; }
+  .cta2 { display:inline-block; margin-left:10px; border:2px solid var(--green2); color:var(--green2); text-decoration:none; font-weight:700; padding:12px 22px; border-radius:10px; }
+  .cta2:hover { background:#13241c; }
+  @media (max-width:560px){ .cta2 { margin:10px 0 0; } }
+  .topnav { position:absolute; top:18px; right:20px; font-size:15px; font-weight:700; }
+  .topnav a { text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:6px 12px; background:var(--card); }
+  header { position:relative; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:6px 0 16px; }
+  @media (max-width:720px){ .flow { grid-template-columns:1fr 1fr; } }
+  .flow .st { background:var(--card); border:2px solid var(--green); border-radius:12px; padding:12px 14px; }
+  .flow .n { display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--green); color:#fff; font-weight:800; margin-bottom:4px; }
+  .flow .t { font-weight:800; }
+  .flow .d { color:var(--muted); font-size:14px; line-height:1.5; }
   .sub { color:var(--muted); font-size:14px; margin-top:10px; }
   section { padding:28px 0; border-top:1px solid var(--line); }
   h2 { font-size:24px; margin:0 0 14px; }
@@ -57,9 +69,10 @@
 <div class="wrap">
   <header>
     <div class="brand">FMTED</div>
+    <nav class="topnav"><a href="guide/">📖 Guide · 사용법</a></nav>
     <h1>FM Touch save editor for iPad</h1>
     <p class="lead">Football Manager Touch on iPad has no in-game editor. FMTED fills that gap: it runs on your Mac or Windows PC and edits the career save on your connected iPad. After the first setup you can even use it from iPad Safari.</p>
-    <a class="cta" href="https://fmted.gumroad.com/l/nooszl">Get FMTED, $5.99 one-time</a>
+    <a class="cta" href="https://fmted.gumroad.com/l/nooszl">Get FMTED, $5.99 one-time</a><a class="cta2" href="guide/">📖 How to use · 사용법</a>
     <div class="sub">Mac and Windows (beta) are both in the download. Viewing players is free. · <a href="guide/">How to use (guide)</a> · <a href="guide/?lang=ko">사용법</a></div>
   </header>
 
@@ -111,6 +124,19 @@
     </div>
   </section>
 
+  <section id="howto">
+    <h2>How to use <span class="ko" style="font-weight:600">· 사용법</span></h2>
+    <p>Every time you edit, follow these four steps in order:</p>
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">Save &amp; close FM</div><div class="d">On the iPad, save your game and fully close FM.<br><span class="ko">게임 저장하고 FM 끄기</span></div></div>
+      <div class="st"><div class="n">2</div><div class="t">Load &amp; edit</div><div class="d">In FMTED, click Load, edit, then Apply changes.<br><span class="ko">불러와서 고치고 담기</span></div></div>
+      <div class="st"><div class="n">3</div><div class="t">Save to iPad</div><div class="d">Click Save to iPad. FM must still be closed.<br><span class="ko">아이패드에 저장</span></div></div>
+      <div class="st"><div class="n">4</div><div class="t">Open FM, load game</div><div class="d">Open FM and load your latest career.<br><span class="ko">FM 켜서 게임 불러오기</span></div></div>
+    </div>
+    <a class="cta" href="guide/">Read the full guide</a><a class="cta2" href="guide/?lang=ko">전체 사용법 보기 (한국어)</a>
+    <p class="sub">Setup, editing players and contracts, faces, tactics, using it from iPad Safari, updating. PDF: <a href="guide/FMTED-guide-en.pdf">English</a> · <a href="guide/FMTED-guide-ko.pdf">한국어</a></p>
+  </section>
+
   <section id="setup">
     <h2>First-time setup</h2>
     <div class="grid">
@@ -145,7 +171,7 @@
 
   <section class="ko" lang="ko">
     <h2>한국어 안내</h2>
-    <p>FMTED는 아이패드 풋볼매니저 터치(FM 터치) 세이브 에디터예요. 맥이나 윈도우 PC에서 선수 능력치, CA·PA, 계약, 부상을 고치고 얼굴 사진과 전술 파일을 넣을 수 있어요. 한 번 구매 $5.99, 맥판과 윈도우판(베타)이 함께 들어 있어요. <a href="https://youtube.com/shorts/YrKAdUz8heo">한국어 시연 영상</a> · <a href="https://fmted.gumroad.com/l/nooszl">구매하기</a></p>
+    <p>FMTED는 아이패드 풋볼매니저 터치(FM 터치) 세이브 에디터예요. 맥이나 윈도우 PC에서 선수 능력치, CA·PA, 계약, 부상을 고치고 얼굴 사진과 전술 파일을 넣을 수 있어요. 한 번 구매 $5.99, 맥판과 윈도우판(베타)이 함께 들어 있어요. <a href="https://youtube.com/shorts/YrKAdUz8heo">한국어 시연 영상</a> · <a href="https://fmted.gumroad.com/l/nooszl">구매하기</a> · <a href="guide/?lang=ko"><b>사용법 보기</b></a></p>
   </section>
 
   <footer>
