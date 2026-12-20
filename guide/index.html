@@ -16,6 +16,7 @@
   h1 { font-size:clamp(28px,4.5vw,40px); line-height:1.2; margin:8px 0 10px; }
   .lead { color:var(--muted); margin:0 0 16px; }
   .lang { display:flex; gap:8px; margin:6px 0 4px; }
+  .lang select { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font:inherit; font-size:15px; }
   .lang button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 14px; font:inherit; font-size:15px; cursor:pointer; }
   .lang button.on { background:var(--green); border-color:var(--green); color:#fff; font-weight:700; }
   nav.toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 20px; margin:16px 0 8px; }
@@ -47,8 +48,30 @@
   footer { padding:26px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
   a { color:var(--green2); }
   [data-l] { display:none; }
-  html[data-lang="ko"] [data-l="ko"], html[data-lang="en"] [data-l="en"] { display:revert; }
-  html[data-lang="ko"] .flow[data-l="ko"], html[data-lang="en"] .flow[data-l="en"] { display:grid; }
+  html[data-lang="ko"] [data-l="ko"] { display:revert; }
+  html[data-lang="ko"] .flow[data-l="ko"] { display:grid; }
+  html[data-lang="en"] [data-l="en"] { display:revert; }
+  html[data-lang="en"] .flow[data-l="en"] { display:grid; }
+  html[data-lang="de"] [data-l="de"] { display:revert; }
+  html[data-lang="de"] .flow[data-l="de"] { display:grid; }
+  html[data-lang="es"] [data-l="es"] { display:revert; }
+  html[data-lang="es"] .flow[data-l="es"] { display:grid; }
+  html[data-lang="fr"] [data-l="fr"] { display:revert; }
+  html[data-lang="fr"] .flow[data-l="fr"] { display:grid; }
+  html[data-lang="it"] [data-l="it"] { display:revert; }
+  html[data-lang="it"] .flow[data-l="it"] { display:grid; }
+  html[data-lang="ja"] [data-l="ja"] { display:revert; }
+  html[data-lang="ja"] .flow[data-l="ja"] { display:grid; }
+  html[data-lang="nl"] [data-l="nl"] { display:revert; }
+  html[data-lang="nl"] .flow[data-l="nl"] { display:grid; }
+  html[data-lang="pl"] [data-l="pl"] { display:revert; }
+  html[data-lang="pl"] .flow[data-l="pl"] { display:grid; }
+  html[data-lang="pt"] [data-l="pt"] { display:revert; }
+  html[data-lang="pt"] .flow[data-l="pt"] { display:grid; }
+  html[data-lang="tr"] [data-l="tr"] { display:revert; }
+  html[data-lang="tr"] .flow[data-l="tr"] { display:grid; }
+  html[data-lang="zh-Hans"] [data-l="zh-Hans"] { display:revert; }
+  html[data-lang="zh-Hans"] .flow[data-l="zh-Hans"] { display:grid; }
   @media print {
     @page { size:A4; margin:14mm 12mm; }
     body { background:#fff; color:#111; font-size:13px; }
@@ -57,24 +80,28 @@
     .tip { background:#eaf6ef; } .warn { background:#fff4dd; }
     b.k, code { background:#e8ecf3; }
     section { padding:14px 0; break-inside:auto; }
-    img.shot, .card, .flow .st, .tip, .warn { break-inside:avoid; }
+    img.shot, .flow .st, .tip, .warn, li { break-inside:avoid; }
     h2 { break-after:avoid; }
     .flow { grid-template-columns:repeat(4,1fr) !important; }
     a { color:#1f7a45; }
   }
 </style>
 <script>
+  const FMTED_LANGS = ["ko", "en", "de", "es", "fr", "it", "ja", "nl", "pl", "pt", "tr", "zh-Hans"];
+  function pickLang(x) { x = (x||'').toLowerCase(); if (x.startsWith('zh')) return 'zh-Hans';
+    const b = x.split('-')[0]; return FMTED_LANGS.includes(b) ? b : null; }
   (function () {
     const q = new URLSearchParams(location.search).get('lang');
-    const saved = (() => { try { return localStorage.getItem('fmted_guide_lang'); } catch (e) { return null; } })();
-    const nav = (navigator.language || 'en').toLowerCase();
-    document.documentElement.dataset.lang = q || saved || (nav.startsWith('ko') ? 'ko' : 'en');
+    let saved = null; try { saved = localStorage.getItem('fmted_guide_lang'); } catch (e) {}
+    const navs = navigator.languages || [navigator.language];
+    let l = (q && (FMTED_LANGS.includes(q) ? q : pickLang(q))) || (FMTED_LANGS.includes(saved) ? saved : null);
+    if (!l) for (const n of navs) { l = pickLang(n); if (l) break; }
+    document.documentElement.dataset.lang = l || 'en';
   })();
   function setLang(l) {
-    document.documentElement.dataset.lang = l;
-    document.documentElement.lang = l;
+    document.documentElement.dataset.lang = l; document.documentElement.lang = l;
     try { localStorage.setItem('fmted_guide_lang', l); } catch (e) {}
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+    const sel = document.getElementById('langSel'); if (sel) sel.value = l;
   }
   document.addEventListener('DOMContentLoaded', () => setLang(document.documentElement.dataset.lang));
 </script>
@@ -83,14 +110,14 @@
 <div class="wrap">
   <header>
     <a class="brand" href="../">FMTED</a>
-    <h1><span data-l="en">How to use FMTED</span><span data-l="ko">FMTED 사용법</span></h1>
+    <h1><span data-l="en">How to use FMTED</span><span data-l="ko">FMTED 사용법</span><span data-l="de">So benutzt du FMTED</span><span data-l="es">Cómo usar FMTED</span><span data-l="fr">Comment utiliser FMTED</span><span data-l="it">Come usare FMTED</span><span data-l="ja">FMTEDの使い方</span><span data-l="nl">Zo gebruik je FMTED</span><span data-l="pl">Jak używać FMTED</span><span data-l="pt">Como usar o FMTED</span><span data-l="tr">FMTED nasıl kullanılır</span><span data-l="zh-Hans">FMTED 使用指南</span></h1>
     <p class="lead">
       <span data-l="en">Everything you need, from the first setup to updating. It works the same on Mac and Windows.</span>
-      <span data-l="ko">처음 설정부터 업데이트까지 필요한 것을 모두 담았어요. 맥과 윈도우 모두 같은 방법으로 써요.</span>
+      <span data-l="ko">처음 설정부터 업데이트까지 필요한 것을 모두 담았어요. 맥과 윈도우 모두 같은 방법으로 써요.</span><span data-l="de">Alles, was du brauchst – von der ersten Einrichtung bis zum Update. Auf Mac und Windows funktioniert es genauso.</span><span data-l="es">Todo lo que necesitas, desde la primera configuración hasta las actualizaciones. Funciona igual en Mac y en Windows.</span><span data-l="fr">Tout ce qu'il te faut, de la première installation aux mises à jour. Ça marche pareil sur Mac et sur Windows.</span><span data-l="it">Tutto quello che ti serve, dalla prima configurazione agli aggiornamenti. Funziona allo stesso modo su Mac e Windows.</span><span data-l="ja">最初の設定からアップデートまで、必要なことをすべてまとめました。MacでもWindowsでも同じように使えます。</span><span data-l="nl">Alles wat je nodig hebt, van de eerste installatie tot updaten. Het werkt hetzelfde op Mac en Windows.</span><span data-l="pl">Wszystko, czego potrzebujesz – od pierwszej konfiguracji po aktualizację. Na Macu i Windowsie działa tak samo.</span><span data-l="pt">Tudo o que você precisa, da primeira configuração até a atualização. Funciona igual no Mac e no Windows.</span><span data-l="tr">İlk kurulumdan güncellemeye kadar ihtiyacın olan her şey. Mac'te ve Windows'ta aynı şekilde çalışır.</span><span data-l="zh-Hans">从首次设置到更新，你需要的都在这里。Mac 和 Windows 上的用法完全相同。</span>
     </p>
-    <div class="lang"><button data-set="ko" onclick="setLang('ko')">한국어</button><button data-set="en" onclick="setLang('en')">English</button></div>
-    <p class="cap" style="margin-top:10px"><span data-l="en">PDF: <a href="FMTED-guide-en.pdf">English</a> · <a href="FMTED-guide-ko.pdf">한국어</a></span><span data-l="ko">PDF로 받기: <a href="FMTED-guide-ko.pdf">한국어</a> · <a href="FMTED-guide-en.pdf">English</a></span></p>
-    <h2 class="must"><span data-l="en">Always in this order</span><span data-l="ko">꼭 이 순서로 해 주세요</span></h2>
+    <div class="lang"><select id="langSel" onchange="setLang(this.value)" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="zh-Hans">简体中文</option></select></div>
+    <p class="cap" style="margin-top:10px">PDF: <a data-l="ko" href="FMTED-guide-ko.pdf">한국어 (PDF)</a><a data-l="en" href="FMTED-guide-en.pdf">English (PDF)</a><a data-l="de" href="FMTED-guide-de.pdf">Deutsch (PDF)</a><a data-l="es" href="FMTED-guide-es.pdf">Español (PDF)</a><a data-l="fr" href="FMTED-guide-fr.pdf">Français (PDF)</a><a data-l="it" href="FMTED-guide-it.pdf">Italiano (PDF)</a><a data-l="ja" href="FMTED-guide-ja.pdf">日本語 (PDF)</a><a data-l="nl" href="FMTED-guide-nl.pdf">Nederlands (PDF)</a><a data-l="pl" href="FMTED-guide-pl.pdf">Polski (PDF)</a><a data-l="pt" href="FMTED-guide-pt.pdf">Português (PDF)</a><a data-l="tr" href="FMTED-guide-tr.pdf">Türkçe (PDF)</a><a data-l="zh-Hans" href="FMTED-guide-zh-Hans.pdf">简体中文 (PDF)</a></p>
+    <h2 class="must"><span data-l="en">Always in this order</span><span data-l="ko">꼭 이 순서로 해 주세요</span><span data-l="de">Immer in dieser Reihenfolge</span><span data-l="es">Siempre en este orden</span><span data-l="fr">Toujours dans cet ordre</span><span data-l="it">Sempre in quest'ordine</span><span data-l="ja">必ずこの順番で</span><span data-l="nl">Altijd in deze volgorde</span><span data-l="pl">Zawsze w tej kolejności</span><span data-l="pt">Sempre nesta ordem</span><span data-l="tr">Her zaman bu sırayla</span><span data-l="zh-Hans">请始终按这个顺序操作</span></h2>
     <div class="flow" data-l="en">
       <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Save the game, close FM</div><div class="d">Save in FM Touch, then swipe FM away in the app switcher.</div></div>
       <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Load and edit</div><div class="d">Click <b>Load</b>, edit players, then <b>Apply changes for this player</b>.</div></div>
@@ -102,9 +129,59 @@
       <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">불러와서 고치기</div><div class="d"><b>불러오기</b>를 누르고 선수를 고친 뒤 <b>이 선수 고친 내용 담기</b>를 눌러요.</div></div>
       <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">아이패드에 저장</div><div class="d">오른쪽 위 <b>아이패드에 저장</b>을 눌러요. 이때도 FM은 꺼져 있어야 해요.</div></div>
       <div class="st"><div class="n">4</div><div class="where">아이패드 · FM</div><div class="t">FM 켜서 게임 불러오기</div><div class="d">FM을 켜고 가장 최근 커리어를 불러오면 고친 내용이 들어가 있어요.</div></div>
+    </div><div class="flow" data-l="de">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Spiel speichern, FM schließen</div><div class="d">Speichere in FM Touch und wische FM dann im App-Umschalter weg.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Laden und bearbeiten</div><div class="d">Klicke auf <b>Laden</b>, bearbeite Spieler und klicke dann auf <b>Änderungen für diesen Spieler übernehmen</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Auf iPad speichern</div><div class="d">Klicke oben rechts auf <b>Auf iPad speichern (bei geschlossenem FM tippen)</b>. FM muss weiterhin geschlossen sein.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">FM öffnen, Spiel laden</div><div class="d">Öffne FM und lade deine neueste Karriere. Deine Änderungen sind da.</div></div>
+    </div><div class="flow" data-l="es">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Guarda la partida, cierra FM</div><div class="d">Guarda en FM Touch y luego desliza FM hacia arriba en el selector de apps para cerrarlo.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Cargar y editar</div><div class="d">Haz clic en <b>Cargar</b>, edita jugadores y luego en <b>Aplicar cambios a este jugador</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Guardar en iPad</div><div class="d">Haz clic en <b>Guardar en iPad (pulsa con FM cerrado)</b> arriba a la derecha. FM tiene que seguir cerrado.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Abre FM, carga la partida</div><div class="d">Abre FM y carga tu carrera más reciente. Tus cambios estarán ahí.</div></div>
+    </div><div class="flow" data-l="fr">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Sauvegarde la partie, ferme FM</div><div class="d">Sauvegarde dans FM Touch, puis ferme FM d'un balayage vers le haut dans le sélecteur d'apps.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Charger et modifier</div><div class="d">Clique sur <b>Charger</b>, modifie tes joueurs, puis clique sur <b>Appliquer les changements pour ce joueur</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Enregistrer sur l'iPad</div><div class="d">Clique sur <b>Enregistrer sur l'iPad (touchez avec FM fermé)</b> en haut à droite. FM doit toujours être fermé.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Ouvre FM, charge la partie</div><div class="d">Ouvre FM et charge ta dernière carrière. Tes changements sont là.</div></div>
+    </div><div class="flow" data-l="it">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Salva la partita, chiudi FM</div><div class="d">Salva in FM Touch, poi chiudi FM scorrendolo verso l'alto nel selettore delle app.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Carica e modifica</div><div class="d">Fai clic su <b>Carica</b>, modifica i giocatori, poi fai clic su <b>Applica modifiche per questo giocatore</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Salva su iPad</div><div class="d">Fai clic su <b>Salva su iPad (tocca con FM chiuso)</b> in alto a destra. FM deve essere ancora chiuso.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Apri FM, carica la partita</div><div class="d">Apri FM e carica la tua carriera più recente. Le modifiche ci sono.</div></div>
+    </div><div class="flow" data-l="ja">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">ゲームを保存してFMを閉じる</div><div class="d">FM Touchで保存してから、AppスイッチャーでFMを上にスワイプして閉じます。</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">読み込んで編集</div><div class="d"><b>読み込む</b>をクリックして選手を編集し、<b>この選手の変更を適用</b>をクリックします。</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">iPadに保存</div><div class="d">右上の<b>iPadに保存（FMを閉じた状態でタップ）</b>をクリックします。FMは閉じたままにしてください。</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">FMを開いてゲームを読み込む</div><div class="d">FMを開いて最新のキャリアを読み込みます。変更が反映されています。</div></div>
+    </div><div class="flow" data-l="nl">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Sla het spel op, sluit FM</div><div class="d">Sla op in FM Touch en veeg FM daarna weg in de appkiezer.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Laden en bewerken</div><div class="d">Klik op <b>Laden</b>, bewerk spelers en klik dan op <b>Wijzigingen voor deze speler toepassen</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Opslaan op iPad</div><div class="d">Klik rechtsboven op <b>Opslaan op iPad (tik met FM gesloten)</b>. FM moet nog steeds gesloten zijn.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Open FM, laad het spel</div><div class="d">Open FM en laad je nieuwste carrière. Je wijzigingen staan erin.</div></div>
+    </div><div class="flow" data-l="pl">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Zapisz grę, zamknij FM</div><div class="d">Zapisz grę w FM Touch, a potem zamknij FM, przesuwając je w górę w przełączniku aplikacji.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Wczytaj i edytuj</div><div class="d">Kliknij <b>Wczytaj</b>, edytuj zawodników, a potem kliknij <b>Zastosuj zmiany dla tego zawodnika</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Zapisz na iPadzie</div><div class="d">Kliknij <b>Zapisz na iPadzie (dotknij, gdy FM jest zamknięty)</b> w prawym górnym rogu. FM nadal musi być zamknięty.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Otwórz FM, wczytaj grę</div><div class="d">Otwórz FM i wczytaj najnowszą karierę. Twoje zmiany już tam są.</div></div>
+    </div><div class="flow" data-l="pt">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Salve o jogo e feche o FM</div><div class="d">Salve no FM Touch e depois deslize o FM para fora no alternador de apps.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Carregue e edite</div><div class="d">Clique em <b>Carregar</b>, edite os jogadores e depois clique em <b>Aplicar alterações deste jogador</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Salvar no iPad</div><div class="d">Clique em <b>Salvar no iPad (toque com o FM fechado)</b> no canto superior direito. O FM ainda precisa estar fechado.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Abra o FM e carregue o jogo</div><div class="d">Abra o FM e carregue sua carreira mais recente. Suas alterações estarão lá.</div></div>
+    </div><div class="flow" data-l="tr">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Oyunu kaydet, FM'i kapat</div><div class="d">FM Touch'ta kaydet, sonra uygulama değiştiricide FM'i yukarı kaydırıp kapat.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Yükle ve düzenle</div><div class="d"><b>Yükle</b>'ye tıkla, oyuncuları düzenle, sonra <b>Bu oyuncu için değişiklikleri uygula</b>'ya tıkla.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">iPad'e Kaydet</div><div class="d">Sağ üstteki <b>iPad'e Kaydet (FM kapalıyken dokun)</b>'a tıkla. FM hâlâ kapalı olmalı.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">FM'i aç, oyunu yükle</div><div class="d">FM'i aç ve en son kariyerini yükle. Değişikliklerin orada olacak.</div></div>
+    </div><div class="flow" data-l="zh-Hans">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">保存游戏，关闭 FM</div><div class="d">在 FM Touch 中保存，然后在 App 切换器中上滑关闭 FM。</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">加载并编辑</div><div class="d">点击<b>加载</b>，编辑球员，然后点击<b>应用该球员的修改</b>。</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">保存到 iPad</div><div class="d">点击右上角的<b>保存到 iPad（请在 FM 关闭时点按）</b>。FM 必须保持关闭。</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">打开 FM，加载游戏</div><div class="d">打开 FM 并加载你最新的生涯存档。你的修改已经在里面了。</div></div>
     </div>
     <div class="warn" data-l="en">If FM is open while you click Save to iPad, FM can overwrite your changes when it saves. Close FM first, every time.</div>
-    <div class="warn" data-l="ko">FM이 켜진 채로 아이패드에 저장을 누르면, FM이 저장할 때 고친 내용을 덮어쓸 수 있어요. 매번 FM을 먼저 꺼 주세요.</div>
+    <div class="warn" data-l="ko">FM이 켜진 채로 아이패드에 저장을 누르면, FM이 저장할 때 고친 내용을 덮어쓸 수 있어요. 매번 FM을 먼저 꺼 주세요.</div><div class="warn" data-l="de">Wenn FM offen ist, während du auf „Auf iPad speichern“ klickst, kann FM beim Speichern deine Änderungen überschreiben. Schließ FM vorher – jedes Mal.</div><div class="warn" data-l="es">Si FM está abierto cuando haces clic en «Guardar en iPad», FM puede sobrescribir tus cambios al guardar. Cierra FM antes, siempre.</div><div class="warn" data-l="fr">Si FM est ouvert quand tu cliques sur Enregistrer sur l'iPad, FM peut écraser tes changements en sauvegardant. Ferme FM d'abord, à chaque fois.</div><div class="warn" data-l="it">Se FM è aperto quando fai clic su Salva su iPad, FM può sovrascrivere le tue modifiche quando salva. Chiudi prima FM, ogni volta.</div><div class="warn" data-l="ja">「iPadに保存」をクリックするときにFMが開いていると、FMが保存したときに変更が上書きされることがあります。毎回、先にFMを閉じてください。</div><div class="warn" data-l="nl">Als FM open is terwijl je op Opslaan op iPad (tik met FM gesloten) klikt, kan FM je wijzigingen overschrijven zodra het opslaat. Sluit FM dus eerst, elke keer.</div><div class="warn" data-l="pl">Jeśli FM jest otwarty, gdy klikasz Zapisz na iPadzie (dotknij, gdy FM jest zamknięty), FM może nadpisać twoje zmiany przy zapisie. Za każdym razem najpierw zamknij FM.</div><div class="warn" data-l="pt">Se o FM estiver aberto quando você clicar em Salvar no iPad, o FM pode sobrescrever suas alterações quando salvar. Feche o FM antes, sempre.</div><div class="warn" data-l="tr">iPad'e Kaydet'e tıkladığında FM açıksa, FM kayıt yaparken değişikliklerinin üzerine yazabilir. Her seferinde önce FM'i kapat.</div><div class="warn" data-l="zh-Hans">如果点击“保存到 iPad”时 FM 是打开的，FM 保存时可能会覆盖你的修改。每次都请先关闭 FM。</div>
     <nav class="toc">
       <ol data-l="en">
         <li><a href="#setup">First setup (once)</a></li>
@@ -129,12 +206,122 @@
         <li><a href="#ipad">아이패드에서 편집기 쓰기</a></li>
         <li><a href="#update">새 버전으로 업데이트</a></li>
         <li><a href="#help">문제가 생기면</a></li>
+      </ol><ol data-l="de">
+        <li><a href="#setup">Erste Einrichtung (einmalig)</a></li>
+        <li><a href="#every">Bei jeder Bearbeitung</a></li>
+        <li><a href="#find">Team und Spieler finden</a></li>
+        <li><a href="#edit">Attribute, CA/PA, Positionen bearbeiten</a></li>
+        <li><a href="#contract">Vertrag und Verletzungen</a></li>
+        <li><a href="#faces">Spielergesichter hinzufügen</a></li>
+        <li><a href="#tactics">Taktik hinzufügen (Dateien)</a></li>
+        <li><a href="#ipad">FMTED vom iPad aus nutzen</a></li>
+        <li><a href="#update">Auf eine neue Version updaten</a></li>
+        <li><a href="#help">Probleme und Hilfe</a></li>
+      </ol><ol data-l="es">
+        <li><a href="#setup">Primera configuración (una vez)</a></li>
+        <li><a href="#every">Cada vez que edites</a></li>
+        <li><a href="#find">Encuentra tu equipo y jugadores</a></li>
+        <li><a href="#edit">Editar atributos, CA/PA, posiciones</a></li>
+        <li><a href="#contract">Contratos y lesiones</a></li>
+        <li><a href="#faces">Añadir caras de jugadores</a></li>
+        <li><a href="#tactics">Añadir táctica (archivos)</a></li>
+        <li><a href="#ipad">Usar FMTED desde tu iPad</a></li>
+        <li><a href="#update">Actualizar a una nueva versión</a></li>
+        <li><a href="#help">Problemas y ayuda</a></li>
+      </ol><ol data-l="fr">
+        <li><a href="#setup">Première installation (une fois)</a></li>
+        <li><a href="#every">À chaque modification</a></li>
+        <li><a href="#find">Trouver ton équipe et tes joueurs</a></li>
+        <li><a href="#edit">Modifier attributs, CA/PA, postes</a></li>
+        <li><a href="#contract">Contrats et blessures</a></li>
+        <li><a href="#faces">Ajouter des visages de joueurs</a></li>
+        <li><a href="#tactics">Ajouter une tactique</a></li>
+        <li><a href="#ipad">Utiliser FMTED depuis ton iPad</a></li>
+        <li><a href="#update">Passer à une nouvelle version</a></li>
+        <li><a href="#help">Problèmes et aide</a></li>
+      </ol><ol data-l="it">
+        <li><a href="#setup">Prima configurazione (una volta)</a></li>
+        <li><a href="#every">Ogni volta che modifichi</a></li>
+        <li><a href="#find">Trova la tua squadra e i giocatori</a></li>
+        <li><a href="#edit">Modifica attributi, CA/PA, posizioni</a></li>
+        <li><a href="#contract">Contratti e infortuni</a></li>
+        <li><a href="#faces">Aggiungi i volti dei giocatori</a></li>
+        <li><a href="#tactics">Aggiungi tattica</a></li>
+        <li><a href="#ipad">Usa FMTED dall'iPad</a></li>
+        <li><a href="#update">Aggiorna a una nuova versione</a></li>
+        <li><a href="#help">Problemi e aiuto</a></li>
+      </ol><ol data-l="ja">
+        <li><a href="#setup">初回の設定（1回だけ）</a></li>
+        <li><a href="#every">編集するたびに</a></li>
+        <li><a href="#find">チームと選手を探す</a></li>
+        <li><a href="#edit">能力値・CA/PA・ポジションの編集</a></li>
+        <li><a href="#contract">契約と怪我</a></li>
+        <li><a href="#faces">選手の顔を追加</a></li>
+        <li><a href="#tactics">戦術を追加する</a></li>
+        <li><a href="#ipad">iPadからFMTEDを使う</a></li>
+        <li><a href="#update">新しいバージョンへのアップデート</a></li>
+        <li><a href="#help">困ったときは</a></li>
+      </ol><ol data-l="nl">
+        <li><a href="#setup">Eerste installatie (één keer)</a></li>
+        <li><a href="#every">Elke keer dat je bewerkt</a></li>
+        <li><a href="#find">Je team en spelers vinden</a></li>
+        <li><a href="#edit">Eigenschappen, CA/PA en posities bewerken</a></li>
+        <li><a href="#contract">Contracten en blessures</a></li>
+        <li><a href="#faces">Spelersgezichten toevoegen</a></li>
+        <li><a href="#tactics">Tactiek toevoegen (bestanden)</a></li>
+        <li><a href="#ipad">FMTED gebruiken vanaf je iPad</a></li>
+        <li><a href="#update">Updaten naar een nieuwe versie</a></li>
+        <li><a href="#help">Problemen en hulp</a></li>
+      </ol><ol data-l="pl">
+        <li><a href="#setup">Pierwsza konfiguracja (raz)</a></li>
+        <li><a href="#every">Za każdym razem, gdy edytujesz</a></li>
+        <li><a href="#find">Znajdź swoją drużynę i zawodników</a></li>
+        <li><a href="#edit">Edycja atrybutów, CA/PA i pozycji</a></li>
+        <li><a href="#contract">Kontrakty i kontuzje</a></li>
+        <li><a href="#faces">Dodaj twarze zawodników</a></li>
+        <li><a href="#tactics">Dodaj taktykę (pliki)</a></li>
+        <li><a href="#ipad">Używaj FMTED z iPada</a></li>
+        <li><a href="#update">Aktualizacja do nowej wersji</a></li>
+        <li><a href="#help">Problemy i pomoc</a></li>
+      </ol><ol data-l="pt">
+        <li><a href="#setup">Primeira configuração (uma vez)</a></li>
+        <li><a href="#every">Toda vez que você editar</a></li>
+        <li><a href="#find">Encontre seu time e seus jogadores</a></li>
+        <li><a href="#edit">Editar atributos, CA/PA e posições</a></li>
+        <li><a href="#contract">Contratos e lesões</a></li>
+        <li><a href="#faces">Adicionar rostos de jogadores</a></li>
+        <li><a href="#tactics">Adicionar arquivos de tática</a></li>
+        <li><a href="#ipad">Usar o FMTED pelo iPad</a></li>
+        <li><a href="#update">Atualizar para uma nova versão</a></li>
+        <li><a href="#help">Problemas e ajuda</a></li>
+      </ol><ol data-l="tr">
+        <li><a href="#setup">İlk kurulum (bir kez)</a></li>
+        <li><a href="#every">Her düzenlemede</a></li>
+        <li><a href="#find">Takımını ve oyuncularını bul</a></li>
+        <li><a href="#edit">Özellikleri, CA/PA'yı ve mevkileri düzenle</a></li>
+        <li><a href="#contract">Sözleşmeler ve sakatlıklar</a></li>
+        <li><a href="#faces">Oyuncu yüzleri ekle</a></li>
+        <li><a href="#tactics">Taktik dosyaları ekle</a></li>
+        <li><a href="#ipad">FMTED'i iPad'inden kullan</a></li>
+        <li><a href="#update">Yeni sürüme güncelle</a></li>
+        <li><a href="#help">Sorunlar ve yardım</a></li>
+      </ol><ol data-l="zh-Hans">
+        <li><a href="#setup">首次设置（仅一次）</a></li>
+        <li><a href="#every">每次编辑时</a></li>
+        <li><a href="#find">查找你的球队和球员</a></li>
+        <li><a href="#edit">编辑属性、CA/PA、位置</a></li>
+        <li><a href="#contract">合同与伤病</a></li>
+        <li><a href="#faces">添加球员头像</a></li>
+        <li><a href="#tactics">添加战术文件</a></li>
+        <li><a href="#ipad">在 iPad 上使用 FMTED</a></li>
+        <li><a href="#update">更新到新版本</a></li>
+        <li><a href="#help">常见问题与帮助</a></li>
       </ol>
     </nav>
   </header>
 
   <section id="setup">
-    <h2><span data-l="en">1. First setup (once)</span><span data-l="ko">1. 처음 한 번 설정</span></h2>
+    <h2><span data-l="en">1. First setup (once)</span><span data-l="ko">1. 처음 한 번 설정</span><span data-l="de">1. Erste Einrichtung (einmalig)</span><span data-l="es">1. Primera configuración (una vez)</span><span data-l="fr">1. Première installation (une fois)</span><span data-l="it">1. Prima configurazione (una volta)</span><span data-l="ja">1. 初回の設定（1回だけ）</span><span data-l="nl">1. Eerste installatie (één keer)</span><span data-l="pl">1. Pierwsza konfiguracja (raz)</span><span data-l="pt">1. Primeira configuração (uma vez)</span><span data-l="tr">1. İlk kurulum (bir kez)</span><span data-l="zh-Hans">1. 首次设置（仅一次）</span></h2>
     <div class="two">
       <div class="card">
         <h3 style="margin-top:0">Mac</h3>
@@ -151,6 +338,66 @@
           <li>아이패드를 케이블로 연결하고, 잠금을 풀어 <b>신뢰</b>를 눌러요.</li>
           <li>(선택, 케이블 없이 쓰려면) Finder에서 아이패드를 고르고 <b>Wi-Fi에 연결되었을 때 이 iPad 보기</b>를 켜요.</li>
           <li><b>이용권 넣기</b>를 누르고 구매 메일에 있는 이용권 번호를 붙여 넣어요.</li>
+        </ol><ol data-l="de">
+          <li>Entpacke <b>FMTED for Mac</b>, zieh <b>FMTED</b> in den Ordner „Programme“ und öffne es.</li>
+          <li>In der Menüleiste (oben rechts) erscheint ein <b>FM</b>-Symbol und der Editor öffnet sich in deinem Browser.</li>
+          <li>Verbinde dein iPad per Kabel, entsperre es und tippe auf <b>Vertrauen</b>.</li>
+          <li>(Optional, für die Nutzung ohne Kabel) Wähle im Finder dein iPad aus und aktiviere <b>Dieses iPad bei WLAN-Verbindung anzeigen</b>.</li>
+          <li>Klicke auf <b>Lizenz eingeben</b> und füge den Lizenzschlüssel aus deiner Kauf-E-Mail ein.</li>
+        </ol><ol data-l="es">
+          <li>Descomprime <b>FMTED for Mac</b>, mueve <b>FMTED</b> a la carpeta Aplicaciones y ábrelo.</li>
+          <li>Aparece un icono <b>FM</b> en la barra de menús (arriba a la derecha) y el editor se abre en tu navegador.</li>
+          <li>Conecta tu iPad con un cable, desbloquéalo y toca <b>Confiar</b>.</li>
+          <li>(Opcional, para usarlo sin cable) En el Finder, selecciona tu iPad y activa <b>Mostrar este iPad cuando haya conexión Wi-Fi</b>.</li>
+          <li>Haz clic en <b>Introducir licencia</b> y pega la clave de licencia del correo de tu compra.</li>
+        </ol><ol data-l="fr">
+          <li>Décompresse <b>FMTED for Mac</b> et déplace <b>FMTED</b> dans ton dossier Applications, puis ouvre-le.</li>
+          <li>Une icône <b>FM</b> apparaît dans la barre des menus (en haut à droite) et l'éditeur s'ouvre dans ton navigateur.</li>
+          <li>Branche ton iPad avec un câble, déverrouille-le et touche <b>Se fier</b>.</li>
+          <li>(Facultatif, pour l'utiliser sans câble) Dans le Finder, sélectionne ton iPad et active <b>« Show this iPad when on Wi-Fi »</b>.</li>
+          <li>Clique sur <b>Saisir la licence</b> et colle la clé de licence reçue dans ton e-mail d'achat.</li>
+        </ol><ol data-l="it">
+          <li>Estrai <b>FMTED for Mac</b> e sposta <b>FMTED</b> nella cartella Applicazioni, poi aprilo.</li>
+          <li>Nella barra dei menu (in alto a destra) compare un'icona <b>FM</b> e l'editor si apre nel browser.</li>
+          <li>Collega l'iPad con un cavo, sbloccalo e tocca <b>Autorizza</b>.</li>
+          <li>(Facoltativo, per usarlo senza cavo) Nel Finder seleziona l'iPad e attiva <b>"Show this iPad when on Wi-Fi"</b>.</li>
+          <li>Fai clic su <b>Inserisci licenza</b> e incolla la chiave di licenza che trovi nell'email di acquisto.</li>
+        </ol><ol data-l="ja">
+          <li><b>FMTED for Mac</b>を解凍し、<b>FMTED</b>を「アプリケーション」フォルダに移動してから開きます。</li>
+          <li>メニューバー（右上）に<b>FM</b>アイコンが表示され、ブラウザでエディタが開きます。</li>
+          <li>iPadをケーブルで接続し、ロックを解除して<b>信頼</b>をタップします。</li>
+          <li>（任意・ケーブルなしで使う場合）FinderでiPadを選び、<b>Wi-Fi接続時にこのiPadを表示</b>をオンにします。</li>
+          <li><b>ライセンスを入力</b>をクリックし、購入メールに記載されたライセンスキーを貼り付けます。</li>
+        </ol><ol data-l="nl">
+          <li>Pak <b>FMTED for Mac</b> uit en zet <b>FMTED</b> in je map Programma's. Open het daarna.</li>
+          <li>Er verschijnt een <b>FM</b>-icoon in de menubalk (rechtsboven) en de editor opent in je browser.</li>
+          <li>Sluit je iPad aan met een kabel, ontgrendel hem en tik op <b>Vertrouw</b>.</li>
+          <li>(Optioneel, om zonder kabel te werken) Selecteer je iPad in Finder en zet <b>"Show this iPad when on Wi-Fi"</b> aan.</li>
+          <li>Klik op <b>Licentie invoeren</b> en plak de licentiesleutel uit je aankoopmail.</li>
+        </ol><ol data-l="pl">
+          <li>Rozpakuj <b>FMTED for Mac</b> i przenieś <b>FMTED</b> do folderu Aplikacje, a potem go otwórz.</li>
+          <li>Na pasku menu (w prawym górnym rogu) pojawi się ikona <b>FM</b>, a edytor otworzy się w przeglądarce.</li>
+          <li>Podłącz iPada kablem, odblokuj go i stuknij <b>Zaufaj</b>.</li>
+          <li>(Opcjonalnie, żeby działało bez kabla) W Finderze zaznacz iPada i włącz <b>"Show this iPad when on Wi-Fi"</b>.</li>
+          <li>Kliknij <b>Wpisz licencję</b> i wklej klucz licencyjny z maila z zakupem.</li>
+        </ol><ol data-l="pt">
+          <li>Descompacte o <b>FMTED for Mac</b> e mova o <b>FMTED</b> para a pasta Aplicativos. Depois, abra-o.</li>
+          <li>Um ícone <b>FM</b> aparece na barra de menus (canto superior direito) e o editor abre no seu navegador.</li>
+          <li>Conecte o iPad com um cabo, desbloqueie-o e toque em <b>Confiar</b>.</li>
+          <li>(Opcional, para usar sem cabo) No Finder, selecione seu iPad e ative <b>Show this iPad when on Wi-Fi</b>.</li>
+          <li>Clique em <b>Inserir licença</b> e cole a chave de licença do e-mail da sua compra.</li>
+        </ol><ol data-l="tr">
+          <li><b>FMTED for Mac</b> dosyasını zipten çıkar, <b>FMTED</b>'i Uygulamalar klasörüne taşı ve aç.</li>
+          <li>Menü çubuğunda (sağ üst) bir <b>FM</b> simgesi belirir ve düzenleyici tarayıcında açılır.</li>
+          <li>iPad'ini kabloyla bağla, kilidini aç ve <b>Güven</b>'e dokun.</li>
+          <li>(İsteğe bağlı, kablosuz kullanmak için) Finder'da iPad'ini seç ve <b>Show this iPad when on Wi-Fi</b> seçeneğini aç.</li>
+          <li><b>Lisans gir</b>'e tıkla ve satın alma e-postandaki lisans anahtarını yapıştır.</li>
+        </ol><ol data-l="zh-Hans">
+          <li>解压 <b>FMTED for Mac</b>，将 <b>FMTED</b> 移到“应用程序”文件夹，然后打开它。</li>
+          <li>菜单栏（右上角）会出现 <b>FM</b> 图标，编辑器会在浏览器中打开。</li>
+          <li>用数据线连接 iPad，解锁后轻点<b>信任</b>。</li>
+          <li>（可选，用于无线使用）在 Finder 中选择你的 iPad，打开<b>连接 Wi-Fi 时显示此 iPad</b>。</li>
+          <li>点击<b>输入许可证</b>，粘贴购买邮件中的许可证密钥。</li>
         </ol>
       </div>
       <div class="card">
@@ -168,15 +415,75 @@
           <li><b>FMTED for Windows</b> 압축을 아무 곳에나 풀고(예: 문서\FMTED) <b>FMTED.exe</b>를 실행해요. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크</b>를 허용해요.</li>
           <li>화면 오른쪽 아래(시계 옆)에 <b>FM</b> 아이콘이 생기고, 브라우저에 편집기가 열려요.</li>
           <li><b>이용권 넣기</b>를 누르고 이용권 번호를 붙여 넣어요.</li>
+        </ol><ol data-l="de">
+          <li>Installiere <b>Apple Devices</b> aus dem Microsoft Store (oder iTunes von apple.com).</li>
+          <li>Verbinde dein iPad per Kabel, entsperre es und tippe auf <b>Vertrauen</b>. Öffne Apple Devices einmal und prüfe, ob dein iPad angezeigt wird. (Optional: Aktiviere dort <b>Dieses iPad bei WLAN-Verbindung anzeigen</b>.)</li>
+          <li>Entpacke <b>FMTED for Windows</b> an einen beliebigen Ort (z. B. Dokumente\FMTED) und starte <b>FMTED.exe</b>. Wenn SmartScreen erscheint, klicke auf <b>Weitere Informationen → Trotzdem ausführen</b>. Wenn die Firewall fragt, erlaube <b>Private Netzwerke</b>.</li>
+          <li>Im Infobereich der Taskleiste (unten rechts) erscheint ein <b>FM</b>-Symbol und der Editor öffnet sich in deinem Browser.</li>
+          <li>Klicke auf <b>Lizenz eingeben</b> und füge deinen Schlüssel ein.</li>
+        </ol><ol data-l="es">
+          <li>Instala <b>Apple Devices</b> desde Microsoft Store (o iTunes desde apple.com).</li>
+          <li>Conecta tu iPad con un cable, desbloquéalo y toca <b>Confiar</b>. Abre Apple Devices una vez y comprueba que aparece tu iPad. (Opcional: activa ahí <b>Mostrar este iPad cuando haya conexión Wi-Fi</b>.)</li>
+          <li>Descomprime <b>FMTED for Windows</b> donde quieras (p. ej. Documentos\FMTED) y ejecuta <b>FMTED.exe</b>. Si aparece SmartScreen, haz clic en <b>Más información → Ejecutar de todas formas</b>. Si el firewall pregunta, permite <b>Redes privadas</b>.</li>
+          <li>Aparece un icono <b>FM</b> en la bandeja del sistema (abajo a la derecha) y el editor se abre en tu navegador.</li>
+          <li>Haz clic en <b>Introducir licencia</b> y pega tu clave.</li>
+        </ol><ol data-l="fr">
+          <li>Installe <b>Apple Devices</b> depuis le Microsoft Store (ou iTunes depuis apple.com).</li>
+          <li>Branche ton iPad avec un câble, déverrouille-le et touche <b>Se fier</b>. Ouvre Apple Devices une fois et vérifie que ton iPad apparaît. (Facultatif : active <b>« Show this iPad when on Wi-Fi »</b> à cet endroit.)</li>
+          <li>Décompresse <b>FMTED for Windows</b> où tu veux (par ex. Documents\FMTED) et lance <b>FMTED.exe</b>. Si SmartScreen apparaît, clique sur <b>Informations complémentaires → Exécuter quand même</b>. Si le pare-feu te le demande, autorise les <b>Réseaux privés</b>.</li>
+          <li>Une icône <b>FM</b> apparaît dans la zone de notification (en bas à droite) et l'éditeur s'ouvre dans ton navigateur.</li>
+          <li>Clique sur <b>Saisir la licence</b> et colle ta clé.</li>
+        </ol><ol data-l="it">
+          <li>Installa <b>Apple Devices</b> dal Microsoft Store (o iTunes da apple.com).</li>
+          <li>Collega l'iPad con un cavo, sbloccalo e tocca <b>Autorizza</b>. Apri Apple Devices una volta e controlla che l'iPad compaia. (Facoltativo: attiva lì <b>"Show this iPad when on Wi-Fi"</b>.)</li>
+          <li>Estrai <b>FMTED for Windows</b> dove vuoi (ad es. Documents\FMTED) e avvia <b>FMTED.exe</b>. Se compare SmartScreen, fai clic su <b>Ulteriori informazioni → Esegui comunque</b>. Se il firewall lo chiede, consenti le <b>Reti private</b>.</li>
+          <li>Nell'area di notifica (in basso a destra) compare un'icona <b>FM</b> e l'editor si apre nel browser.</li>
+          <li>Fai clic su <b>Inserisci licenza</b> e incolla la chiave.</li>
+        </ol><ol data-l="ja">
+          <li>Microsoft Storeから<b>Apple Devices</b>をインストールします（またはapple.comからiTunesをインストール）。</li>
+          <li>iPadをケーブルで接続し、ロックを解除して<b>信頼</b>をタップします。Apple Devicesを一度開いて、iPadが表示されることを確認します。（任意：そこで<b>Wi-Fi接続時にこのiPadを表示</b>をオンにします。）</li>
+          <li><b>FMTED for Windows</b>を好きな場所（例：Documents\FMTED）に解凍し、<b>FMTED.exe</b>を実行します。SmartScreenが表示されたら<b>詳細情報 → 実行</b>をクリックします。ファイアウォールの確認が出たら<b>プライベート ネットワーク</b>を許可します。</li>
+          <li>システムトレイ（右下）に<b>FM</b>アイコンが表示され、ブラウザでエディタが開きます。</li>
+          <li><b>ライセンスを入力</b>をクリックしてキーを貼り付けます。</li>
+        </ol><ol data-l="nl">
+          <li>Installeer <b>Apple Devices</b> uit de Microsoft Store (of iTunes van apple.com).</li>
+          <li>Sluit je iPad aan met een kabel, ontgrendel hem en tik op <b>Vertrouw</b>. Open Apple Devices één keer en kijk of je iPad erin staat. (Optioneel: zet daar <b>"Show this iPad when on Wi-Fi"</b> aan.)</li>
+          <li>Pak <b>FMTED for Windows</b> ergens uit (bijv. Documents\FMTED) en start <b>FMTED.exe</b>. Verschijnt SmartScreen? Klik op <b>Meer informatie → Toch uitvoeren</b>. Vraagt de firewall iets? Sta <b>Particuliere netwerken</b> toe.</li>
+          <li>Er verschijnt een <b>FM</b>-icoon in het systeemvak (rechtsonder) en de editor opent in je browser.</li>
+          <li>Klik op <b>Licentie invoeren</b> en plak je sleutel.</li>
+        </ol><ol data-l="pl">
+          <li>Zainstaluj <b>Apple Devices</b> z Microsoft Store (albo iTunes z apple.com).</li>
+          <li>Podłącz iPada kablem, odblokuj go i stuknij <b>Zaufaj</b>. Otwórz raz Apple Devices i sprawdź, czy widać tam iPada. (Opcjonalnie: włącz tam <b>"Show this iPad when on Wi-Fi"</b>.)</li>
+          <li>Rozpakuj <b>FMTED for Windows</b> gdziekolwiek (np. Documents\FMTED) i uruchom <b>FMTED.exe</b>. Jeśli pojawi się SmartScreen, kliknij <b>Więcej informacji → Uruchom mimo to</b>. Jeśli zapyta zapora, zezwól na <b>Sieci prywatne</b>.</li>
+          <li>W zasobniku systemowym (w prawym dolnym rogu) pojawi się ikona <b>FM</b>, a edytor otworzy się w przeglądarce.</li>
+          <li>Kliknij <b>Wpisz licencję</b> i wklej swój klucz.</li>
+        </ol><ol data-l="pt">
+          <li>Instale o <b>Apple Devices</b> pela Microsoft Store (ou o iTunes pelo apple.com).</li>
+          <li>Conecte o iPad com um cabo, desbloqueie-o e toque em <b>Confiar</b>. Abra o Apple Devices uma vez e veja se o seu iPad aparece. (Opcional: ative <b>Show this iPad when on Wi-Fi</b> lá.)</li>
+          <li>Descompacte o <b>FMTED for Windows</b> em qualquer lugar (ex.: Documents\FMTED) e execute o <b>FMTED.exe</b>. Se o SmartScreen aparecer, clique em <b>Mais informações → Executar assim mesmo</b>. Se o firewall perguntar, permita <b>Redes privadas</b>.</li>
+          <li>Um ícone <b>FM</b> aparece na bandeja do sistema (canto inferior direito) e o editor abre no seu navegador.</li>
+          <li>Clique em <b>Inserir licença</b> e cole sua chave.</li>
+        </ol><ol data-l="tr">
+          <li>Microsoft Store'dan <b>Apple Devices</b>'ı kur (ya da apple.com'dan iTunes'u).</li>
+          <li>iPad'ini kabloyla bağla, kilidini aç ve <b>Güven</b>'e dokun. Apple Devices'ı bir kez aç ve iPad'inin göründüğünü kontrol et. (İsteğe bağlı: orada <b>Show this iPad when on Wi-Fi</b> seçeneğini aç.)</li>
+          <li><b>FMTED for Windows</b> dosyasını istediğin bir yere çıkar (örn. Documents\FMTED) ve <b>FMTED.exe</b>'yi çalıştır. SmartScreen çıkarsa <b>Ek bilgi → Yine de çalıştır</b>'a tıkla. Güvenlik duvarı sorarsa <b>Özel ağlar</b>'a izin ver.</li>
+          <li>Sistem tepsisinde (sağ alt) bir <b>FM</b> simgesi belirir ve düzenleyici tarayıcında açılır.</li>
+          <li><b>Lisans gir</b>'e tıkla ve anahtarını yapıştır.</li>
+        </ol><ol data-l="zh-Hans">
+          <li>从 Microsoft Store 安装 <b>Apple Devices</b>（或从 apple.com 安装 iTunes）。</li>
+          <li>用数据线连接 iPad，解锁后轻点<b>信任</b>。打开一次 Apple Devices，确认能看到你的 iPad。（可选：在那里打开<b>连接 Wi-Fi 时显示此 iPad</b>。）</li>
+          <li>将 <b>FMTED for Windows</b> 解压到任意位置（例如 Documents\FMTED），然后运行 <b>FMTED.exe</b>。如果出现 SmartScreen，请点击<b>更多信息 → 仍要运行</b>。如果防火墙询问，请允许<b>专用网络</b>。</li>
+          <li>系统托盘（右下角）会出现 <b>FM</b> 图标，编辑器会在浏览器中打开。</li>
+          <li>点击<b>输入许可证</b>并粘贴你的密钥。</li>
         </ol>
       </div>
     </div>
     <div class="tip" data-l="en">Viewing players is free. Saving to the iPad, adding faces and adding tactics need the license. You only enter it once per computer.</div>
-    <div class="tip" data-l="ko">선수 보기는 무료예요. 아이패드에 저장하기, 얼굴 넣기, 전술 넣기는 이용권이 있어야 해요. 이용권은 컴퓨터마다 한 번만 넣으면 돼요.</div>
+    <div class="tip" data-l="ko">선수 보기는 무료예요. 아이패드에 저장하기, 얼굴 넣기, 전술 넣기는 이용권이 있어야 해요. 이용권은 컴퓨터마다 한 번만 넣으면 돼요.</div><div class="tip" data-l="de">Spieler ansehen ist kostenlos. Für das Speichern aufs iPad, Gesichter und Taktiken brauchst du die Lizenz. Du gibst sie pro Computer nur einmal ein.</div><div class="tip" data-l="es">Ver jugadores es gratis. Para guardar en el iPad, añadir caras y añadir tácticas necesitas la licencia. Solo la introduces una vez por ordenador.</div><div class="tip" data-l="fr">Voir les joueurs est gratuit. Enregistrer sur l'iPad, ajouter des visages et ajouter des tactiques nécessitent la licence. Tu ne la saisis qu'une fois par ordinateur.</div><div class="tip" data-l="it">Vedere i giocatori è gratis. Per salvare sull'iPad, aggiungere volti e aggiungere tattiche serve la licenza. La inserisci una sola volta per computer.</div><div class="tip" data-l="ja">選手の閲覧は無料です。iPadへの保存、顔の追加、戦術の追加にはライセンスが必要です。入力はパソコン1台につき1回だけです。</div><div class="tip" data-l="nl">Spelers bekijken is gratis. Voor opslaan op de iPad, gezichten toevoegen en tactieken toevoegen heb je de licentie nodig. Je voert hem maar één keer per computer in.</div><div class="tip" data-l="pl">Przeglądanie zawodników jest darmowe. Zapis na iPadzie, dodawanie twarzy i taktyk wymaga licencji. Wpisujesz ją tylko raz na komputer.</div><div class="tip" data-l="pt">Ver os jogadores é grátis. Salvar no iPad, adicionar rostos e adicionar táticas precisam da licença. Você só a insere uma vez por computador.</div><div class="tip" data-l="tr">Oyunculara bakmak ücretsiz. iPad'e kaydetmek, yüz eklemek ve taktik eklemek için lisans gerekir. Lisansı her bilgisayarda sadece bir kez girersin.</div><div class="tip" data-l="zh-Hans">查看球员是免费的。保存到 iPad、添加头像和添加战术需要许可证。每台电脑只需输入一次。</div>
   </section>
 
   <section id="every">
-    <h2><span data-l="en">2. Every time you edit</span><span data-l="ko">2. 고칠 때마다 하는 순서</span></h2>
+    <h2><span data-l="en">2. Every time you edit</span><span data-l="ko">2. 고칠 때마다 하는 순서</span><span data-l="de">2. Bei jeder Bearbeitung</span><span data-l="es">2. Cada vez que edites</span><span data-l="fr">2. À chaque modification</span><span data-l="it">2. Ogni volta che modifichi</span><span data-l="ja">2. 編集するたびに</span><span data-l="nl">2. Elke keer dat je bewerkt</span><span data-l="pl">2. Za każdym razem, gdy edytujesz</span><span data-l="pt">2. Toda vez que você editar</span><span data-l="tr">2. Her düzenlemede</span><span data-l="zh-Hans">2. 每次编辑时</span></h2>
     <ol data-l="en">
       <li>In FM Touch on your iPad, <b>save your game</b>, then <b>fully close FM</b> (swipe it away in the app switcher).</li>
       <li>Open the editor (click the FM icon → <b>Open editor</b>). Your latest save loads by itself. To pick another save, choose it at the top and click <b class="k">Load</b>.</li>
@@ -192,13 +499,83 @@
       <li><b class="k">이 선수 고친 내용 담기</b>를 눌러요. 고친 선수마다 한 번씩 눌러요.</li>
       <li>오른쪽 위 <b class="k">아이패드에 저장 (FM 끄고 누르기)</b>를 눌러요.</li>
       <li>아이패드에서 FM을 켜고 가장 최근 커리어를 불러와요.</li>
+    </ol><ol data-l="de">
+      <li><b>Speichere dein Spiel</b> in FM Touch auf dem iPad und <b>schließ FM dann komplett</b> (im App-Umschalter wegwischen).</li>
+      <li>Öffne den Editor (FM-Symbol anklicken → <b>Open editor</b>). Dein neuester Spielstand lädt automatisch. Für einen anderen Spielstand wählst du ihn oben aus und klickst auf <b class="k">Laden</b>.</li>
+      <li>Wähle einen Spieler und ändere, was du willst.</li>
+      <li>Klicke auf <b class="k">Änderungen für diesen Spieler übernehmen</b>. Mach das für jeden Spieler, den du bearbeitest.</li>
+      <li>Klicke oben rechts auf <b class="k">Auf iPad speichern (bei geschlossenem FM tippen)</b>.</li>
+      <li>Öffne FM auf dem iPad und lade deine neueste Karriere.</li>
+    </ol><ol data-l="es">
+      <li>En FM Touch, en tu iPad, <b>guarda la partida</b> y luego <b>cierra FM del todo</b> (deslízalo en el selector de apps).</li>
+      <li>Abre el editor (clic en el icono FM → <b>Open editor</b>). Tu partida guardada más reciente se carga sola. Para elegir otra, selecciónala arriba y haz clic en <b class="k">Cargar</b>.</li>
+      <li>Elige un jugador y cambia lo que quieras.</li>
+      <li>Haz clic en <b class="k">Aplicar cambios a este jugador</b>. Hazlo con cada jugador que edites.</li>
+      <li>Haz clic en <b class="k">Guardar en iPad (pulsa con FM cerrado)</b> arriba a la derecha.</li>
+      <li>Abre FM en el iPad y carga tu carrera más reciente.</li>
+    </ol><ol data-l="fr">
+      <li>Dans FM Touch sur ton iPad, <b>sauvegarde ta partie</b>, puis <b>ferme complètement FM</b> (balaie-le vers le haut dans le sélecteur d'apps).</li>
+      <li>Ouvre l'éditeur (clique sur l'icône FM → <b>Open editor</b>). Ta dernière sauvegarde se charge toute seule. Pour en choisir une autre, sélectionne-la en haut et clique sur <b class="k">Charger</b>.</li>
+      <li>Choisis un joueur et change ce que tu veux.</li>
+      <li>Clique sur <b class="k">Appliquer les changements pour ce joueur</b>. Fais-le pour chaque joueur que tu modifies.</li>
+      <li>Clique sur <b class="k">Enregistrer sur l'iPad (touchez avec FM fermé)</b> en haut à droite.</li>
+      <li>Ouvre FM sur l'iPad et charge ta dernière carrière.</li>
+    </ol><ol data-l="it">
+      <li>In FM Touch sull'iPad, <b>salva la partita</b>, poi <b>chiudi del tutto FM</b> (scorrilo via nel selettore delle app).</li>
+      <li>Apri l'editor (fai clic sull'icona FM → <b>Open editor</b>). L'ultimo salvataggio si carica da solo. Per sceglierne un altro, selezionalo in alto e fai clic su <b class="k">Carica</b>.</li>
+      <li>Scegli un giocatore e cambia quello che vuoi.</li>
+      <li>Fai clic su <b class="k">Applica modifiche per questo giocatore</b>. Fallo per ogni giocatore che modifichi.</li>
+      <li>Fai clic su <b class="k">Salva su iPad (tocca con FM chiuso)</b> in alto a destra.</li>
+      <li>Apri FM sull'iPad e carica la tua carriera più recente.</li>
+    </ol><ol data-l="ja">
+      <li>iPadのFM Touchで<b>ゲームを保存</b>し、<b>FMを完全に閉じます</b>（Appスイッチャーで上にスワイプ）。</li>
+      <li>エディタを開きます（FMアイコンをクリック → <b>Open editor</b>）。最新のセーブが自動で読み込まれます。別のセーブを選ぶときは、上部で選んで<b class="k">読み込む</b>をクリックします。</li>
+      <li>選手を選んで、変えたいところを変更します。</li>
+      <li><b class="k">この選手の変更を適用</b>をクリックします。編集する選手ごとに行ってください。</li>
+      <li>右上の<b class="k">iPadに保存（FMを閉じた状態でタップ）</b>をクリックします。</li>
+      <li>iPadでFMを開き、最新のキャリアを読み込みます。</li>
+    </ol><ol data-l="nl">
+      <li><b>Sla je spel op</b> in FM Touch op je iPad en <b>sluit FM helemaal</b> (veeg het weg in de appkiezer).</li>
+      <li>Open de editor (klik op het FM-icoon → <b>Open editor</b>). Je nieuwste save laadt vanzelf. Wil je een andere save? Kies die bovenaan en klik op <b class="k">Laden</b>.</li>
+      <li>Kies een speler en verander wat je wilt.</li>
+      <li>Klik op <b class="k">Wijzigingen voor deze speler toepassen</b>. Doe dit voor elke speler die je bewerkt.</li>
+      <li>Klik rechtsboven op <b class="k">Opslaan op iPad (tik met FM gesloten)</b>.</li>
+      <li>Open FM op de iPad en laad je nieuwste carrière.</li>
+    </ol><ol data-l="pl">
+      <li>W FM Touch na iPadzie <b>zapisz grę</b>, a potem <b>całkowicie zamknij FM</b> (przesuń je w górę w przełączniku aplikacji).</li>
+      <li>Otwórz edytor (kliknij ikonę FM → <b>Open editor</b>). Twój najnowszy zapis wczyta się sam. Żeby wybrać inny zapis, wybierz go u góry i kliknij <b class="k">Wczytaj</b>.</li>
+      <li>Wybierz zawodnika i zmień, co chcesz.</li>
+      <li>Kliknij <b class="k">Zastosuj zmiany dla tego zawodnika</b>. Zrób to dla każdego edytowanego zawodnika.</li>
+      <li>Kliknij <b class="k">Zapisz na iPadzie (dotknij, gdy FM jest zamknięty)</b> w prawym górnym rogu.</li>
+      <li>Otwórz FM na iPadzie i wczytaj najnowszą karierę.</li>
+    </ol><ol data-l="pt">
+      <li>No FM Touch do iPad, <b>salve o jogo</b> e depois <b>feche o FM por completo</b> (deslize-o para fora no alternador de apps).</li>
+      <li>Abra o editor (clique no ícone FM → <b>Open editor</b>). Seu save mais recente carrega sozinho. Para escolher outro save, selecione-o no topo e clique em <b class="k">Carregar</b>.</li>
+      <li>Escolha um jogador e mude o que quiser.</li>
+      <li>Clique em <b class="k">Aplicar alterações deste jogador</b>. Faça isso para cada jogador que você editar.</li>
+      <li>Clique em <b class="k">Salvar no iPad (toque com o FM fechado)</b> no canto superior direito.</li>
+      <li>Abra o FM no iPad e carregue sua carreira mais recente.</li>
+    </ol><ol data-l="tr">
+      <li>iPad'indeki FM Touch'ta <b>oyununu kaydet</b>, sonra <b>FM'i tamamen kapat</b> (uygulama değiştiricide yukarı kaydır).</li>
+      <li>Düzenleyiciyi aç (FM simgesi → <b>Open editor</b>). En son kaydın kendiliğinden yüklenir. Başka bir kayıt seçmek için üstten seç ve <b class="k">Yükle</b>'ye tıkla.</li>
+      <li>Bir oyuncu seç ve istediğini değiştir.</li>
+      <li><b class="k">Bu oyuncu için değişiklikleri uygula</b>'ya tıkla. Bunu düzenlediğin her oyuncu için yap.</li>
+      <li>Sağ üstteki <b class="k">iPad'e Kaydet (FM kapalıyken dokun)</b>'a tıkla.</li>
+      <li>iPad'de FM'i aç ve en son kariyerini yükle.</li>
+    </ol><ol data-l="zh-Hans">
+      <li>在 iPad 的 FM Touch 中<b>保存游戏</b>，然后<b>完全关闭 FM</b>（在 App 切换器中上滑关闭）。</li>
+      <li>打开编辑器（点击 FM 图标 → <b>Open editor</b>）。最新存档会自动加载。要选择其他存档，请在顶部选择后点击<b class="k">加载</b>。</li>
+      <li>选择一名球员，修改你想改的内容。</li>
+      <li>点击<b class="k">应用该球员的修改</b>。每编辑一名球员都要这样做。</li>
+      <li>点击右上角的<b class="k">保存到 iPad（请在 FM 关闭时点按）</b>。</li>
+      <li>在 iPad 上打开 FM，加载你最新的生涯存档。</li>
     </ol>
     <div class="warn" data-l="en">Always close FM before you click Save to iPad. If FM is still open, it can overwrite your changes. FMTED keeps a backup of your save before every save, so nothing is lost.</div>
-    <div class="warn" data-l="ko">아이패드에 저장을 누르기 전에는 꼭 FM을 꺼 주세요. FM이 켜져 있으면 고친 내용을 게임이 덮어쓸 수 있어요. FMTED는 저장할 때마다 원래 세이브를 먼저 백업해 둬서 잃어버리지 않아요.</div>
+    <div class="warn" data-l="ko">아이패드에 저장을 누르기 전에는 꼭 FM을 꺼 주세요. FM이 켜져 있으면 고친 내용을 게임이 덮어쓸 수 있어요. FMTED는 저장할 때마다 원래 세이브를 먼저 백업해 둬서 잃어버리지 않아요.</div><div class="warn" data-l="de">Schließ FM immer, bevor du auf „Auf iPad speichern“ klickst. Ist FM noch offen, kann es deine Änderungen überschreiben. FMTED legt vor jedem Speichern ein Backup deines Spielstands an, damit nichts verloren geht.</div><div class="warn" data-l="es">Cierra siempre FM antes de hacer clic en «Guardar en iPad». Si FM sigue abierto, puede sobrescribir tus cambios. FMTED hace una copia de seguridad de tu partida antes de cada guardado, así que no se pierde nada.</div><div class="warn" data-l="fr">Ferme toujours FM avant de cliquer sur Enregistrer sur l'iPad. Si FM est encore ouvert, il peut écraser tes changements. FMTED garde une copie de secours de ta sauvegarde avant chaque enregistrement, donc rien n'est perdu.</div><div class="warn" data-l="it">Chiudi sempre FM prima di fare clic su Salva su iPad. Se FM è ancora aperto, può sovrascrivere le tue modifiche. FMTED fa un backup del salvataggio prima di ogni salvataggio, quindi non perdi niente.</div><div class="warn" data-l="ja">「iPadに保存」をクリックする前に、必ずFMを閉じてください。FMが開いたままだと、変更が上書きされることがあります。FMTEDは保存のたびにセーブのバックアップを取るので、データが失われることはありません。</div><div class="warn" data-l="nl">Sluit FM altijd voordat je op Opslaan op iPad (tik met FM gesloten) klikt. Is FM nog open, dan kan het je wijzigingen overschrijven. FMTED maakt vóór elke keer opslaan een back-up van je save, dus je raakt niets kwijt.</div><div class="warn" data-l="pl">Zawsze zamknij FM, zanim klikniesz Zapisz na iPadzie (dotknij, gdy FM jest zamknięty). Jeśli FM jest nadal otwarty, może nadpisać twoje zmiany. FMTED przed każdym zapisem robi kopię zapasową twojego zapisu, więc nic nie przepadnie.</div><div class="warn" data-l="pt">Sempre feche o FM antes de clicar em Salvar no iPad. Se o FM ainda estiver aberto, ele pode sobrescrever suas alterações. O FMTED guarda um backup do seu save antes de cada salvamento, então nada se perde.</div><div class="warn" data-l="tr">iPad'e Kaydet'e tıklamadan önce FM'i mutlaka kapat. FM hâlâ açıksa değişikliklerinin üzerine yazabilir. FMTED her kayıttan önce kaydının yedeğini alır, yani hiçbir şey kaybolmaz.</div><div class="warn" data-l="zh-Hans">点击“保存到 iPad”之前，请务必关闭 FM。如果 FM 仍然打开，可能会覆盖你的修改。FMTED 每次保存前都会备份你的存档，所以不会丢失任何数据。</div>
   </section>
 
   <section id="find">
-    <h2><span data-l="en">3. Find your team and players</span><span data-l="ko">3. 내 팀과 선수 찾기</span></h2>
+    <h2><span data-l="en">3. Find your team and players</span><span data-l="ko">3. 내 팀과 선수 찾기</span><span data-l="de">3. Team und Spieler finden</span><span data-l="es">3. Encuentra tu equipo y jugadores</span><span data-l="fr">3. Trouver ton équipe et tes joueurs</span><span data-l="it">3. Trova la tua squadra e i giocatori</span><span data-l="ja">3. チームと選手を探す</span><span data-l="nl">3. Je team en spelers vinden</span><span data-l="pl">3. Znajdź swoją drużynę i zawodników</span><span data-l="pt">3. Encontre seu time e seus jogadores</span><span data-l="tr">3. Takımını ve oyuncularını bul</span><span data-l="zh-Hans">3. 查找你的球队和球员</span></h2>
     <img class="shot" src="list.jpg" alt="FMTED team list">
     <ul data-l="en">
       <li><b>Team picker</b> (top left): teams are shown as "team number · players · three best players", strongest first. Pick your team once and it is remembered as <b>My team</b>.</li>
@@ -211,11 +588,61 @@
       <li>게임의 <b>영입 명단</b>도 같은 칸에 있어요.</li>
       <li><b>검색 칸</b>: 선수 이름을 2글자 이상 치면 다른 구단 선수도 찾을 수 있어요.</li>
       <li>위쪽 제목(이름·생년·CA·PA·얼굴)을 누르면 그 순서로 정렬돼요.</li>
+    </ul><ul data-l="de">
+      <li><b>Teamauswahl</b> (oben links): Teams werden als „Teamnummer · Spieler · drei beste Spieler“ angezeigt, die stärksten zuerst. Wähle einmal dein Team, dann wird es als <b>Mein Team</b> gemerkt.</li>
+      <li>Deine Scouting-<b>Shortlists</b> findest du in derselben Auswahl.</li>
+      <li><b>Suchfeld</b>: Tippe mindestens 2 Buchstaben eines Spielernamens, um Spieler anderer Vereine zu finden.</li>
+      <li>Klicke auf einen Spaltentitel (Name, Geburtsjahr, CA, PA, Gesicht), um zu sortieren.</li>
+    </ul><ul data-l="es">
+      <li><b>Selector de equipo</b> (arriba a la izquierda): los equipos aparecen como «número de equipo · jugadores · tres mejores jugadores», del más fuerte al más débil. Elige tu equipo una vez y se recordará como <b>Mi equipo</b>.</li>
+      <li>Tus <b>listas de seguimiento</b> de ojeadores están en el mismo selector.</li>
+      <li><b>Cuadro de búsqueda</b>: escribe 2 o más letras del nombre de cualquier jugador para encontrar jugadores de otros clubes.</li>
+      <li>Haz clic en el título de una columna (Nombre, Año de nacimiento, CA, PA, Cara) para ordenar.</li>
+    </ul><ul data-l="fr">
+      <li><b>Sélecteur d'équipe</b> (en haut à gauche) : les équipes s'affichent sous la forme « numéro d'équipe · joueurs · trois meilleurs joueurs », de la plus forte à la plus faible. Choisis ton équipe une fois et elle est retenue comme <b>Mon équipe</b>.</li>
+      <li>Tes <b>listes de recrutement</b> (shortlists) sont dans le même sélecteur.</li>
+      <li><b>Champ de recherche</b> : tape au moins 2 lettres du nom de n'importe quel joueur pour trouver des joueurs d'autres clubs.</li>
+      <li>Clique sur un titre de colonne (Nom, Année de naissance, CA, PA, Visage) pour trier.</li>
+    </ul><ul data-l="it">
+      <li><b>Selettore squadra</b> (in alto a sinistra): le squadre appaiono come "numero squadra · giocatori · tre migliori giocatori", dalla più forte. Scegli la tua squadra una volta e viene ricordata come <b>La mia squadra</b>.</li>
+      <li>Le tue <b>liste di osservazione</b> (shortlist) sono nello stesso selettore.</li>
+      <li><b>Casella di ricerca</b>: scrivi almeno 2 lettere del nome di un giocatore per trovare giocatori di altri club.</li>
+      <li>Fai clic sul titolo di una colonna (Nome, Anno di nascita, CA, PA, Volto) per ordinare.</li>
+    </ul><ul data-l="ja">
+      <li><b>チーム選択</b>（左上）：チームは「チーム番号 · 選手数 · 上位3選手」の形で、強い順に表示されます。一度チームを選ぶと<b>マイチーム</b>として記憶されます。</li>
+      <li>スカウトの<b>ショートリスト</b>も同じ選択欄にあります。</li>
+      <li><b>検索ボックス</b>：選手名を2文字以上入力すると、他クラブの選手も探せます。</li>
+      <li>列の見出し（名前、生年、CA、PA、顔）をクリックすると並べ替えできます。</li>
+    </ul><ul data-l="nl">
+      <li><b>Teamkiezer</b> (linksboven): teams staan er als "teamnummer · spelers · drie beste spelers", sterkste eerst. Kies je team één keer en het wordt onthouden als <b>Mijn team</b>.</li>
+      <li>Je scouting-<b>shortlists</b> staan in dezelfde kiezer.</li>
+      <li><b>Zoekvak</b>: typ 2 of meer letters van een spelersnaam om spelers van andere clubs te vinden.</li>
+      <li>Klik op een kolomtitel (Naam, Geboortejaar, CA, PA, Gezicht) om te sorteren.</li>
+    </ul><ul data-l="pl">
+      <li><b>Wybór drużyny</b> (w lewym górnym rogu): drużyny są pokazane jako „numer drużyny · zawodnicy · trzech najlepszych zawodników”, od najsilniejszej. Wybierz swoją drużynę raz, a zostanie zapamiętana jako <b>Moja drużyna</b>.</li>
+      <li>Twoje <b>shortlisty</b> skautingowe są w tym samym wyborze.</li>
+      <li><b>Pole wyszukiwania</b>: wpisz 2+ litery nazwiska zawodnika, żeby znaleźć graczy z innych klubów.</li>
+      <li>Kliknij tytuł kolumny (Nazwisko, Rok urodzenia, CA, PA, Twarz), żeby posortować.</li>
+    </ul><ul data-l="pt">
+      <li><b>Seletor de time</b> (canto superior esquerdo): os times aparecem como "número do time · jogadores · três melhores jogadores", do mais forte para o mais fraco. Escolha seu time uma vez e ele fica salvo como <b>Meu time</b>.</li>
+      <li>Suas <b>listas de observação</b> ficam no mesmo seletor.</li>
+      <li><b>Caixa de busca</b>: digite 2 ou mais letras do nome de qualquer jogador para encontrar jogadores de outros clubes.</li>
+      <li>Clique no título de uma coluna (Nome, Ano de nascimento, CA, PA, Rosto) para ordenar.</li>
+    </ul><ul data-l="tr">
+      <li><b>Takım seçici</b> (sol üst): takımlar "takım numarası · oyuncular · en iyi üç oyuncu" şeklinde, en güçlüden başlayarak gösterilir. Takımını bir kez seç, <b>Takımım</b> olarak hatırlanır.</li>
+      <li>Scout <b>kısa listelerin</b> de aynı seçicide.</li>
+      <li><b>Arama kutusu</b>: diğer kulüplerden oyuncu bulmak için herhangi bir oyuncunun adından en az 2 harf yaz.</li>
+      <li>Sıralamak için bir sütun başlığına tıkla (Ad, Doğum yılı, CA, PA, Yüz).</li>
+    </ul><ul data-l="zh-Hans">
+      <li><b>球队选择器</b>（左上角）：球队以“球队编号 · 球员数 · 最强三名球员”的形式显示，按实力从强到弱排列。选一次你的球队，它就会被记为<b>我的球队</b>。</li>
+      <li>你的球探<b>候选名单</b>也在同一个选择器里。</li>
+      <li><b>搜索框</b>：输入任意球员姓名的 2 个以上字符，即可查找其他俱乐部的球员。</li>
+      <li>点击列标题（姓名、出生年份、CA、PA、头像）即可排序。</li>
     </ul>
   </section>
 
   <section id="edit">
-    <h2><span data-l="en">4. Edit attributes, CA/PA, positions</span><span data-l="ko">4. 능력치·CA/PA·포지션 고치기</span></h2>
+    <h2><span data-l="en">4. Edit attributes, CA/PA, positions</span><span data-l="ko">4. 능력치·CA/PA·포지션 고치기</span><span data-l="de">4. Attribute, CA/PA, Positionen bearbeiten</span><span data-l="es">4. Editar atributos, CA/PA, posiciones</span><span data-l="fr">4. Modifier attributs, CA/PA, postes</span><span data-l="it">4. Modifica attributi, CA/PA, posizioni</span><span data-l="ja">4. 能力値・CA/PA・ポジションの編集</span><span data-l="nl">4. Eigenschappen, CA/PA en posities bewerken</span><span data-l="pl">4. Edycja atrybutów, CA/PA i pozycji</span><span data-l="pt">4. Editar atributos, CA/PA e posições</span><span data-l="tr">4. Özellikleri, CA/PA'yı ve mevkileri düzenle</span><span data-l="zh-Hans">4. 编辑属性、CA/PA、位置</span></h2>
     <img class="shot" src="player.jpg" alt="FMTED player editor">
     <ul data-l="en">
       <li>Change any attribute with <b>−</b> / <b>+</b> or type a number (1–20). Hidden attributes, feet and goalkeeping are there too.</li>
@@ -229,31 +656,131 @@
       <li>능력치는 <b>−</b> / <b>+</b>를 누르거나 숫자(1~20)를 적어 바꿔요. 숨은 능력치, 발, 골키퍼 능력치도 있어요.</li>
       <li>능력치를 1 올리면 CA도 1 올라가요. CA가 PA를 넘으면 PA도 같이 올라가요. CA·PA·키는 직접 적어도 돼요.</li>
       <li><b>역할 보기</b>: 포지션과 역할을 고르면 그 역할의 핵심 능력치가 표시돼요.</li>
-      <li><b>포지션 익숙함</b>(1~20, 20 = 주 포지션). 막힌 포지션을 열려면 20을 적어요.</li>
+      <li><b>포지션 숙련도</b>(1~20, 20 = 주 포지션). 막힌 포지션을 열려면 20을 적어요.</li>
       <li><b>다른 선수 능력치 가져오기</b>: 선수 이름을 치면 그 선수 값이 채워져요. 확인한 뒤 담기를 눌러요.</li>
-      <li><b>방금 것 되돌리기</b>와 <b>처음 상태로…</b>로 예전 값으로 돌아갈 수 있어요.</li>
+      <li><b>방금 고친 것 취소</b>와 <b>처음 상태로…</b>로 예전 값으로 돌아갈 수 있어요.</li>
+    </ul><ul data-l="de">
+      <li>Ändere jedes Attribut mit <b>−</b> / <b>+</b> oder tippe eine Zahl ein (1–20). Versteckte Attribute, Füße und Torwartwerte gibt es auch.</li>
+      <li>Wenn du ein Attribut um 1 erhöhst, steigt CA um 1. Geht CA über PA, steigt PA mit. Du kannst CA, PA und Größe auch direkt eintippen.</li>
+      <li><b>Rollenansicht</b>: Wähle eine Position und Rolle, um die wichtigsten Attribute hervorzuheben.</li>
+      <li><b>Positionsvertrautheit</b> (1–20, 20 = natürlich). Um eine gesperrte Position freizuschalten, tippe 20 ein.</li>
+      <li><b>Attribute eines anderen Spielers kopieren</b>: Tippe einen Spielernamen, um seine Werte zu übernehmen, prüfe sie und übernimm sie dann.</li>
+      <li><b>Letzte Änderung rückgängig</b> und <b>Auf Original zurücksetzen…</b> holen frühere Werte zurück.</li>
+    </ul><ul data-l="es">
+      <li>Cambia cualquier atributo con <b>−</b> / <b>+</b> o escribe un número (1–20). También están los atributos ocultos, los pies y los de portero.</li>
+      <li>Subir un atributo 1 punto sube la CA 1 punto. Si la CA supera la PA, la PA también sube. También puedes escribir directamente la CA, la PA y la altura.</li>
+      <li><b>Vista de rol</b>: elige una posición y un rol para resaltar sus atributos clave.</li>
+      <li><b>Familiaridad con la posición</b> (1–20, 20 = natural). Para desbloquear una posición bloqueada, escribe 20.</li>
+      <li><b>Copiar los atributos de otro jugador</b>: escribe el nombre de un jugador para rellenar sus valores, revísalos y luego aplícalos.</li>
+      <li><b>Deshacer último cambio</b> y <b>Restablecer original…</b> recuperan valores anteriores.</li>
+    </ul><ul data-l="fr">
+      <li>Change n'importe quel attribut avec <b>−</b> / <b>+</b> ou tape un nombre (1–20). Les attributs cachés, les pieds et les attributs de gardien sont là aussi.</li>
+      <li>Augmenter un attribut de 1 augmente le CA de 1. Si le CA dépasse le PA, le PA monte aussi. Tu peux aussi taper directement le CA, le PA et la taille.</li>
+      <li><b>Vue par rôle</b> : choisis un poste et un rôle pour mettre en évidence ses attributs clés.</li>
+      <li><b>Familiarité au poste</b> (1–20, 20 = naturel). Pour débloquer un poste bloqué, tape 20.</li>
+      <li><b>Copier les attributs d'un autre joueur</b> : tape le nom d'un joueur pour reprendre ses valeurs, vérifie-les, puis applique.</li>
+      <li><b>Annuler le dernier changement</b> et <b>Rétablir l'original…</b> remettent les valeurs précédentes.</li>
+    </ul><ul data-l="it">
+      <li>Cambia qualsiasi attributo con <b>−</b> / <b>+</b> o scrivi un numero (1–20). Ci sono anche gli attributi nascosti, i piedi e gli attributi da portiere.</li>
+      <li>Alzare un attributo di 1 alza il CA di 1. Se il CA supera il PA, sale anche il PA. Puoi anche scrivere direttamente CA, PA e altezza.</li>
+      <li><b>Vista ruolo</b>: scegli una posizione e un ruolo per evidenziarne gli attributi chiave.</li>
+      <li><b>Familiarità con la posizione</b> (1–20, 20 = naturale). Per sbloccare una posizione bloccata, scrivi 20.</li>
+      <li><b>Copia gli attributi di un altro giocatore</b>: scrivi il nome di un giocatore per riprendere i suoi valori, controllali, poi applica.</li>
+      <li><b>Annulla ultima modifica</b> e <b>Ripristina originale…</b> riportano i valori precedenti.</li>
+    </ul><ul data-l="ja">
+      <li>能力値は<b>−</b> / <b>+</b>で変えるか、数字（1–20）を入力します。隠し能力値、利き足、GKの能力値もあります。</li>
+      <li>能力値を1上げるとCAも1上がります。CAがPAを超えるとPAも上がります。CA、PA、身長を直接入力することもできます。</li>
+      <li><b>役割ビュー</b>：ポジションと役割を選ぶと、重要な能力値が強調表示されます。</li>
+      <li><b>ポジション適性</b>（1–20、20＝本職）。使えないポジションを解放するには20を入力します。</li>
+      <li><b>他の選手の能力値をコピー</b>：選手名を入力すると値が入るので、確認してから適用します。</li>
+      <li><b>直前の変更を元に戻す</b>と<b>元に戻す…</b>で以前の値に戻せます。</li>
+    </ul><ul data-l="nl">
+      <li>Verander elke eigenschap met <b>−</b> / <b>+</b> of typ een getal (1–20). Verborgen eigenschappen, voeten en keepen staan er ook bij.</li>
+      <li>Verhoog je een eigenschap met 1, dan stijgt CA met 1. Komt CA boven PA, dan stijgt PA mee. Je kunt CA, PA en lengte ook direct intypen.</li>
+      <li><b>Rolweergave</b>: kies een positie en rol om de belangrijkste eigenschappen te markeren.</li>
+      <li><b>Positiebekendheid</b> (1–20, 20 = natuurlijk). Typ 20 om een geblokkeerde positie vrij te geven.</li>
+      <li><b>Eigenschappen van een andere speler kopiëren</b>: typ de naam van een speler om zijn waarden in te vullen, controleer ze en pas ze toe.</li>
+      <li><b>Laatste wijziging ongedaan maken</b> en <b>Terugzetten naar origineel…</b> zetten eerdere waarden terug.</li>
+    </ul><ul data-l="pl">
+      <li>Zmieniaj dowolny atrybut przyciskami <b>−</b> / <b>+</b> albo wpisz liczbę (1–20). Są tu też atrybuty ukryte, nogi i bramkarskie.</li>
+      <li>Podniesienie atrybutu o 1 podnosi CA o 1. Jeśli CA przekroczy PA, PA też wzrośnie. CA, PA i wzrost możesz też wpisać bezpośrednio.</li>
+      <li><b>Widok roli</b>: wybierz pozycję i rolę, żeby podświetlić kluczowe atrybuty.</li>
+      <li><b>Znajomość pozycji</b> (1–20, 20 = naturalna). Żeby odblokować zablokowaną pozycję, wpisz 20.</li>
+      <li><b>Skopiuj atrybuty innego zawodnika</b>: wpisz nazwisko zawodnika, żeby wstawić jego wartości, sprawdź je i zastosuj.</li>
+      <li><b>Cofnij ostatnią zmianę</b> i <b>Przywróć oryginał…</b> przywracają wcześniejsze wartości.</li>
+    </ul><ul data-l="pt">
+      <li>Mude qualquer atributo com <b>−</b> / <b>+</b> ou digite um número (1–20). Atributos ocultos, pés e atributos de goleiro também estão lá.</li>
+      <li>Subir um atributo em 1 sobe o CA em 1. Se o CA passar do PA, o PA sobe junto. Você também pode digitar o CA, o PA e a altura direto.</li>
+      <li><b>Visão por função</b>: escolha uma posição e uma função para destacar os atributos principais.</li>
+      <li><b>Familiaridade com a posição</b> (1–20, 20 = natural). Para liberar uma posição bloqueada, digite 20.</li>
+      <li><b>Copiar atributos de outro jogador</b>: digite o nome de um jogador para preencher os valores dele, confira e depois aplique.</li>
+      <li><b>Desfazer última alteração</b> e <b>Restaurar original…</b> trazem de volta os valores anteriores.</li>
+    </ul><ul data-l="tr">
+      <li>Herhangi bir özelliği <b>−</b> / <b>+</b> ile değiştir ya da bir sayı yaz (1–20). Gizli özellikler, ayaklar ve kalecilik de orada.</li>
+      <li>Bir özelliği 1 artırmak CA'yı 1 artırır. CA, PA'yı geçerse PA da yükselir. CA'yı, PA'yı ve boyu doğrudan da yazabilirsin.</li>
+      <li><b>Rol görünümü</b>: bir mevki ve rol seç, önemli özellikleri vurgulansın.</li>
+      <li><b>Mevki yatkınlığı</b> (1–20, 20 = doğal). Kilitli bir mevkiyi açmak için 20 yaz.</li>
+      <li><b>Başka bir oyuncunun özelliklerini kopyala</b>: bir oyuncunun adını yaz, değerleri dolsun, kontrol et ve uygula.</li>
+      <li><b>Son değişikliği geri al</b> ve <b>Orijinale sıfırla…</b> önceki değerleri geri getirir.</li>
+    </ul><ul data-l="zh-Hans">
+      <li>用 <b>−</b> / <b>+</b> 修改任意属性，或直接输入数字（1–20）。隐藏属性、惯用脚和门将属性也在这里。</li>
+      <li>属性每提高 1，CA 也提高 1。如果 CA 超过 PA，PA 也会随之提高。你也可以直接输入 CA、PA 和身高。</li>
+      <li><b>角色视图</b>：选择位置和角色，即可突出显示它的关键属性。</li>
+      <li><b>位置熟练度</b>（1–20，20 = 本职）。要解锁无法使用的位置，请输入 20。</li>
+      <li><b>复制其他球员的属性</b>：输入球员姓名即可填入他的数值，确认后再应用。</li>
+      <li><b>撤销上一步修改</b>和<b>恢复原始值…</b>可以找回之前的数值。</li>
     </ul>
     <div class="tip" data-l="en">A player marked 🔒 is in a match squad that was being picked when the game was saved. Play the match in FM, save again, and you can edit them.</div>
-    <div class="tip" data-l="ko">🔒 표시 선수는 경기 전 팀 선택 중에 저장된 경기 명단에 있는 선수예요. FM에서 경기를 치르고 다시 저장하면 고칠 수 있어요.</div>
+    <div class="tip" data-l="ko">🔒 표시 선수는 경기 전 팀 선택 중에 저장된 경기 명단에 있는 선수예요. FM에서 경기를 치르고 다시 저장하면 고칠 수 있어요.</div><div class="tip" data-l="de">Ein mit 🔒 markierter Spieler steht in einem Spielkader, der beim Speichern gerade aufgestellt wurde. Spiel das Match in FM, speichere erneut, dann kannst du ihn bearbeiten.</div><div class="tip" data-l="es">Un jugador marcado con 🔒 está en una convocatoria de partido que se estaba eligiendo cuando se guardó la partida. Juega el partido en FM, vuelve a guardar y podrás editarlo.</div><div class="tip" data-l="fr">Un joueur marqué 🔒 fait partie d'une feuille de match qui était en cours de choix au moment de la sauvegarde. Joue le match dans FM, sauvegarde à nouveau, et tu pourras le modifier.</div><div class="tip" data-l="it">Un giocatore con 🔒 è nei convocati di una partita che si stavano scegliendo quando hai salvato. Gioca la partita in FM, salva di nuovo e potrai modificarlo.</div><div class="tip" data-l="ja">🔒が付いた選手は、保存時に選考中だった試合メンバーに入っています。FMで試合を行ってもう一度保存すると、編集できるようになります。</div><div class="tip" data-l="nl">Een speler met 🔒 zit in een wedstrijdselectie die werd gekozen toen het spel werd opgeslagen. Speel de wedstrijd in FM, sla opnieuw op, en je kunt hem bewerken.</div><div class="tip" data-l="pl">Zawodnik oznaczony 🔒 jest w kadrze meczowej, którą wybierano w chwili zapisu gry. Rozegraj mecz w FM, zapisz ponownie i wtedy możesz go edytować.</div><div class="tip" data-l="pt">Um jogador marcado com 🔒 está numa escalação de partida que estava sendo montada quando o jogo foi salvo. Jogue a partida no FM, salve de novo e aí você pode editá-lo.</div><div class="tip" data-l="tr">🔒 işaretli bir oyuncu, oyun kaydedilirken seçilmekte olan bir maç kadrosunda demektir. Maçı FM'de oyna, tekrar kaydet, sonra onu düzenleyebilirsin.</div><div class="tip" data-l="zh-Hans">标有 🔒 的球员，在保存游戏时正处于一场正在挑选的比赛大名单中。在 FM 中踢完这场比赛并再次保存，就可以编辑他了。</div>
   </section>
 
   <section id="contract">
-    <h2><span data-l="en">5. Contracts and injuries</span><span data-l="ko">5. 계약·부상</span></h2>
+    <h2><span data-l="en">5. Contracts and injuries</span><span data-l="ko">5. 계약·부상</span><span data-l="de">5. Vertrag und Verletzungen</span><span data-l="es">5. Contratos y lesiones</span><span data-l="fr">5. Contrats et blessures</span><span data-l="it">5. Contratti e infortuni</span><span data-l="ja">5. 契約と怪我</span><span data-l="nl">5. Contracten en blessures</span><span data-l="pl">5. Kontrakty i kontuzje</span><span data-l="pt">5. Contratos e lesões</span><span data-l="tr">5. Sözleşmeler ve sakatlıklar</span><span data-l="zh-Hans">5. 合同与伤病</span></h2>
     <img class="shot" src="apply-face.jpg" alt="Apply changes and face buttons">
     <ul data-l="en">
       <li><b>Contract</b>: change the expiry date, weekly wage and minimum release fee. A release clause can't be created for a player who doesn't have one.</li>
-      <li><b>Injury</b>: if a player is injured, an Injury box appears. Click <b>Heal injury</b>, then Save to iPad.</li>
+      <li><b>Injury</b>: if a player is injured, an Injury box appears. Click <b>Clear injury</b>, then Save to iPad.</li>
     </ul>
     <ul data-l="ko">
       <li><b>계약</b>: 계약 만료일, 주급, 최소 방출 금액을 고칠 수 있어요. 방출 금액 조항이 없는 선수에게 새로 만들 수는 없어요.</li>
       <li><b>부상</b>: 부상 중인 선수는 부상 칸이 나와요. <b>부상 없애기</b>를 누른 뒤 아이패드에 저장해요.</li>
+    </ul><ul data-l="de">
+      <li><b>Vertrag</b>: Ändere Ablaufdatum, Wochengehalt und Mindestablöse. Eine Ausstiegsklausel kann für einen Spieler ohne Klausel nicht neu angelegt werden.</li>
+      <li><b>Verletzung</b>: Ist ein Spieler verletzt, erscheint ein Verletzungsfeld. Klicke auf <b>Verletzung löschen</b> und dann auf „Auf iPad speichern“.</li>
+    </ul><ul data-l="es">
+      <li><b>Contrato</b>: cambia la fecha de vencimiento, el salario semanal y la cláusula de rescisión mínima. No se puede crear una cláusula para un jugador que no la tiene.</li>
+      <li><b>Lesión</b>: si un jugador está lesionado, aparece un cuadro de lesión. Haz clic en <b>Borrar lesión</b> y luego en «Guardar en iPad».</li>
+    </ul><ul data-l="fr">
+      <li><b>Contrat</b> : change la date d'expiration, le salaire hebdomadaire et la clause libératoire minimale. On ne peut pas créer de clause libératoire pour un joueur qui n'en a pas.</li>
+      <li><b>Blessure</b> : si un joueur est blessé, un encadré Blessure apparaît. Clique sur <b>Effacer la blessure</b>, puis sur Enregistrer sur l'iPad.</li>
+    </ul><ul data-l="it">
+      <li><b>Contratto</b>: cambia data di scadenza, stipendio settimanale e clausola rescissoria minima. Non si può creare una clausola rescissoria per un giocatore che non ce l'ha.</li>
+      <li><b>Infortunio</b>: se un giocatore è infortunato, compare un riquadro Infortunio. Fai clic su <b>Cancella infortunio</b>, poi su Salva su iPad.</li>
+    </ul><ul data-l="ja">
+      <li><b>契約</b>：契約満了日、週給、最低解除金を変更できます。解除条項がない選手に新しく作ることはできません。</li>
+      <li><b>怪我</b>：選手が怪我をしていると「怪我」の欄が表示されます。<b>怪我を消去</b>をクリックしてから、iPadに保存します。</li>
+    </ul><ul data-l="nl">
+      <li><b>Contract</b>: verander de einddatum, het weekloon en de minimale afkoopsom. Een afkoopclausule kun je niet aanmaken voor een speler die er geen heeft.</li>
+      <li><b>Blessure</b>: is een speler geblesseerd, dan verschijnt er een blessurevak. Klik op <b>Blessure wissen</b> en daarna op Opslaan op iPad (tik met FM gesloten).</li>
+    </ul><ul data-l="pl">
+      <li><b>Kontrakt</b>: zmień datę wygaśnięcia, tygodniową pensję i minimalną kwotę odstępnego. Nie da się utworzyć klauzuli odstępnego dla zawodnika, który jej nie ma.</li>
+      <li><b>Kontuzja</b>: jeśli zawodnik jest kontuzjowany, pojawi się pole kontuzji. Kliknij <b>Usuń kontuzję</b>, a potem Zapisz na iPadzie (dotknij, gdy FM jest zamknięty).</li>
+    </ul><ul data-l="pt">
+      <li><b>Contrato</b>: mude a data de vencimento, o salário semanal e a multa rescisória mínima. Não dá para criar uma cláusula de rescisão para um jogador que não tem uma.</li>
+      <li><b>Lesão</b>: se um jogador estiver lesionado, aparece uma caixa de Lesão. Clique em <b>Remover lesão</b> e depois em Salvar no iPad.</li>
+    </ul><ul data-l="tr">
+      <li><b>Sözleşme</b>: bitiş tarihini, haftalık maaşı ve asgari serbest kalma bedelini değiştir. Serbest kalma maddesi olmayan bir oyuncuya yeni madde eklenemez.</li>
+      <li><b>Sakatlık</b>: oyuncu sakatsa bir Sakatlık kutusu çıkar. <b>Sakatlığı sil</b>'e tıkla, sonra iPad'e Kaydet.</li>
+    </ul><ul data-l="zh-Hans">
+      <li><b>合同</b>：修改到期日、周薪和最低解约金。原本没有解约条款的球员无法新增解约条款。</li>
+      <li><b>伤病</b>：如果球员受伤，会出现“伤病”栏。点击<b>清除伤病</b>，然后保存到 iPad。</li>
     </ul>
   </section>
 
   <section id="faces">
-    <h2><span data-l="en">6. Add player faces</span><span data-l="ko">6. 선수 얼굴 넣기</span></h2>
+    <h2><span data-l="en">6. Add player faces</span><span data-l="ko">6. 선수 얼굴 넣기</span><span data-l="de">6. Spielergesichter hinzufügen</span><span data-l="es">6. Añadir caras de jugadores</span><span data-l="fr">6. Ajouter des visages de joueurs</span><span data-l="it">6. Aggiungi i volti dei giocatori</span><span data-l="ja">6. 選手の顔を追加</span><span data-l="nl">6. Spelersgezichten toevoegen</span><span data-l="pl">6. Dodaj twarze zawodników</span><span data-l="pt">6. Adicionar rostos de jogadores</span><span data-l="tr">6. Oyuncu yüzleri ekle</span><span data-l="zh-Hans">6. 添加球员头像</span></h2>
     <ol data-l="en">
-      <li>At the bottom of a player, next to <b>Face</b>, click <b>Choose photo folder</b> once and pick a folder of face photos on your computer (subfolders become groups).</li>
+      <li>At the bottom of a player, next to <b>Face</b>, click <b>Choose my photo folder</b> once and pick a folder of face photos on your computer (subfolders become groups).</li>
       <li>Click <b>Browse photos</b> to pick one, <b>Auto-pick</b> to let FMTED choose, or <b>Choose a photo</b> to use a single image.</li>
       <li>Tap the photo to zoom and move it, then apply. The face goes onto the iPad right away. Restart FM to see it.</li>
       <li><b>Remove photo</b> puts the original face back.</li>
@@ -263,13 +790,63 @@
       <li><b>사진 보며 고르기</b>로 직접 고르거나, <b>알아서 골라 주기</b>, 사진 한 장은 <b>사진 하나 골라 넣기</b>를 눌러요.</li>
       <li>사진을 누르면 확대·이동해서 자리를 잡을 수 있어요. 고르면 바로 아이패드에 들어가고, FM을 껐다 켜면 보여요.</li>
       <li><b>사진 빼기</b>를 누르면 원래 얼굴로 돌아가요.</li>
+    </ol><ol data-l="de">
+      <li>Klicke unten beim Spieler neben <b>Gesicht</b> einmal auf <b>Meinen Fotoordner wählen</b> und wähle einen Ordner mit Gesichtsfotos auf deinem Computer (Unterordner werden zu Gruppen).</li>
+      <li>Klicke auf <b>Fotos durchsuchen</b>, um eines auszuwählen, auf <b>Automatisch wählen</b>, damit FMTED wählt, oder auf <b>Foto auswählen</b>, um ein einzelnes Bild zu nehmen.</li>
+      <li>Tippe auf das Foto, um es zu zoomen und zu verschieben, und übernimm es dann. Das Gesicht kommt sofort aufs iPad. Starte FM neu, um es zu sehen.</li>
+      <li><b>Foto entfernen</b> stellt das ursprüngliche Gesicht wieder her.</li>
+    </ol><ol data-l="es">
+      <li>Abajo en la ficha del jugador, junto a <b>Cara</b>, haz clic una vez en <b>Elegir mi carpeta de fotos</b> y elige una carpeta con fotos de caras en tu ordenador (las subcarpetas se convierten en grupos).</li>
+      <li>Haz clic en <b>Explorar fotos</b> para elegir una, en <b>Elegir automáticamente</b> para que FMTED elija, o en <b>Elegir una foto</b> para usar una sola imagen.</li>
+      <li>Toca la foto para ampliarla y moverla, y luego aplícala. La cara se pasa al iPad al momento. Reinicia FM para verla.</li>
+      <li><b>Quitar foto</b> vuelve a poner la cara original.</li>
+    </ol><ol data-l="fr">
+      <li>En bas de la fiche d'un joueur, à côté de <b>Visage</b>, clique une fois sur <b>Choisir mon dossier de photos</b> et choisis un dossier de photos de visages sur ton ordinateur (les sous-dossiers deviennent des groupes).</li>
+      <li>Clique sur <b>Parcourir les photos</b> pour en choisir une, sur <b>Choix auto</b> pour laisser FMTED choisir, ou sur <b>Choisir une photo</b> pour utiliser une seule image.</li>
+      <li>Touche la photo pour zoomer et la déplacer, puis applique. Le visage part tout de suite sur l'iPad. Relance FM pour le voir.</li>
+      <li><b>Retirer la photo</b> remet le visage d'origine.</li>
+    </ol><ol data-l="it">
+      <li>In fondo alla scheda di un giocatore, accanto a <b>Volto</b>, fai clic una volta su <b>Scegli la mia cartella foto</b> e scegli una cartella di foto di volti sul computer (le sottocartelle diventano gruppi).</li>
+      <li>Fai clic su <b>Sfoglia foto</b> per sceglierne una, su <b>Scelta automatica</b> per far scegliere a FMTED, o su <b>Scegli una foto</b> per usare una sola immagine.</li>
+      <li>Tocca la foto per ingrandirla e spostarla, poi applica. Il volto va subito sull'iPad. Riavvia FM per vederlo.</li>
+      <li><b>Rimuovi foto</b> rimette il volto originale.</li>
+    </ol><ol data-l="ja">
+      <li>選手画面の下部、<b>顔</b>の横にある<b>自分の写真フォルダを選ぶ</b>を一度クリックし、パソコン内の顔写真フォルダを選びます（サブフォルダはグループになります）。</li>
+      <li><b>写真を見る</b>で1枚選ぶ、<b>自動で選ぶ</b>でFMTEDに任せる、または<b>写真を選ぶ</b>で1枚の画像を使います。</li>
+      <li>写真をタップして拡大・移動し、適用します。顔はすぐにiPadに送られます。FMを再起動すると表示されます。</li>
+      <li><b>写真を削除</b>で元の顔に戻ります。</li>
+    </ol><ol data-l="nl">
+      <li>Klik onderaan bij een speler, naast <b>Gezicht</b>, één keer op <b>Mijn fotomap kiezen</b> en kies een map met gezichtsfoto's op je computer (submappen worden groepen).</li>
+      <li>Klik op <b>Foto's bekijken</b> om er een te kiezen, op <b>Automatisch kiezen</b> om FMTED te laten kiezen, of op <b>Foto kiezen</b> om één afbeelding te gebruiken.</li>
+      <li>Tik op de foto om in te zoomen en hem te verplaatsen, en pas hem toe. Het gezicht gaat meteen naar de iPad. Start FM opnieuw om het te zien.</li>
+      <li><b>Foto verwijderen</b> zet het originele gezicht terug.</li>
+    </ol><ol data-l="pl">
+      <li>Na dole karty zawodnika, obok <b>Twarz</b>, kliknij raz <b>Wybierz mój folder ze zdjęciami</b> i wybierz folder ze zdjęciami twarzy na komputerze (podfoldery stają się grupami).</li>
+      <li>Kliknij <b>Przeglądaj zdjęcia</b>, żeby wybrać jedno, <b>Wybierz automatycznie</b>, żeby FMTED wybrał sam, albo <b>Wybierz zdjęcie</b>, żeby użyć pojedynczego obrazu.</li>
+      <li>Stuknij zdjęcie, żeby je powiększyć i przesunąć, a potem zastosuj. Twarz od razu trafia na iPada. Uruchom FM ponownie, żeby ją zobaczyć.</li>
+      <li><b>Usuń zdjęcie</b> przywraca oryginalną twarz.</li>
+    </ol><ol data-l="pt">
+      <li>Na parte de baixo de um jogador, ao lado de <b>Rosto</b>, clique em <b>Escolher minha pasta de fotos</b> uma vez e escolha uma pasta de fotos de rostos no seu computador (subpastas viram grupos).</li>
+      <li>Clique em <b>Procurar fotos</b> para escolher uma, em <b>Escolher automaticamente</b> para o FMTED escolher, ou em <b>Escolher uma foto</b> para usar uma única imagem.</li>
+      <li>Toque na foto para dar zoom e movê-la, depois aplique. O rosto vai para o iPad na hora. Reinicie o FM para vê-lo.</li>
+      <li><b>Remover foto</b> coloca o rosto original de volta.</li>
+    </ol><ol data-l="tr">
+      <li>Oyuncunun en altında, <b>Yüz</b> yanında bir kez <b>Fotoğraf klasörümü seç</b>'e tıkla ve bilgisayarındaki yüz fotoğrafları klasörünü seç (alt klasörler grup olur).</li>
+      <li>Birini seçmek için <b>Fotoğraflara göz at</b>'a, FMTED'in seçmesi için <b>Otomatik seç</b>'e, tek bir resim kullanmak için <b>Fotoğraf seç</b>'e tıkla.</li>
+      <li>Yakınlaştırıp kaydırmak için fotoğrafa dokun, sonra uygula. Yüz hemen iPad'e gider. Görmek için FM'i yeniden başlat.</li>
+      <li><b>Fotoğrafı kaldır</b> orijinal yüzü geri getirir.</li>
+    </ol><ol data-l="zh-Hans">
+      <li>在球员页面底部、<b>头像</b>旁边，点击一次<b>选择我的照片文件夹</b>，选择电脑上存放头像照片的文件夹（子文件夹会成为分组）。</li>
+      <li>点击<b>浏览照片</b>挑选一张，点击<b>自动选择</b>让 FMTED 帮你选，或点击<b>选择一张照片</b>使用单张图片。</li>
+      <li>轻点照片可以缩放和移动，然后应用。头像会立即传到 iPad 上。重启 FM 即可看到。</li>
+      <li><b>移除照片</b>会恢复原来的头像。</li>
     </ol>
     <div class="tip" data-l="en">Your face choices are remembered on your computer, so they stay after you reload a save or update FMTED.</div>
-    <div class="tip" data-l="ko">고른 얼굴 기록은 컴퓨터에 따로 저장돼서, 세이브를 다시 불러오거나 FMTED를 업데이트해도 그대로 남아요.</div>
+    <div class="tip" data-l="ko">고른 얼굴 기록은 컴퓨터에 따로 저장돼서, 세이브를 다시 불러오거나 FMTED를 업데이트해도 그대로 남아요.</div><div class="tip" data-l="de">Deine Gesichter-Auswahl wird auf deinem Computer gespeichert. Sie bleibt also, wenn du einen Spielstand neu lädst oder FMTED updatest.</div><div class="tip" data-l="es">Las caras que elijas se recuerdan en tu ordenador, así que se mantienen aunque vuelvas a cargar una partida o actualices FMTED.</div><div class="tip" data-l="fr">Tes choix de visages sont retenus sur ton ordinateur : ils restent même après avoir rechargé une sauvegarde ou mis à jour FMTED.</div><div class="tip" data-l="it">Le scelte dei volti vengono ricordate sul computer, quindi restano anche dopo aver ricaricato un salvataggio o aggiornato FMTED.</div><div class="tip" data-l="ja">顔の選択はパソコンに記憶されるので、セーブを読み込み直したりFMTEDをアップデートしたりしても残ります。</div><div class="tip" data-l="nl">Je gekozen gezichten worden op je computer onthouden, dus ze blijven staan als je een save opnieuw laadt of FMTED updatet.</div><div class="tip" data-l="pl">Wybrane twarze są zapamiętywane na komputerze, więc zostają po ponownym wczytaniu zapisu lub aktualizacji FMTED.</div><div class="tip" data-l="pt">Suas escolhas de rosto ficam salvas no seu computador, então continuam lá depois de recarregar um save ou atualizar o FMTED.</div><div class="tip" data-l="tr">Yüz seçimlerin bilgisayarında hatırlanır, yani bir kaydı yeniden yükledikten ya da FMTED'i güncelledikten sonra da kalır.</div><div class="tip" data-l="zh-Hans">你的头像选择会保存在电脑上，所以重新加载存档或更新 FMTED 后依然保留。</div>
   </section>
 
   <section id="tactics">
-    <h2><span data-l="en">7. Add tactic files</span><span data-l="ko">7. 전술 파일 넣기</span></h2>
+    <h2><span data-l="en">7. Add tactic files</span><span data-l="ko">7. 전술 파일 넣기</span><span data-l="de">7. Taktik hinzufügen (Dateien)</span><span data-l="es">7. Añadir táctica (archivos)</span><span data-l="fr">7. Ajouter une tactique</span><span data-l="it">7. Aggiungi tattica</span><span data-l="ja">7. 戦術を追加する</span><span data-l="nl">7. Tactiek toevoegen (bestanden)</span><span data-l="pl">7. Dodaj taktykę (pliki)</span><span data-l="pt">7. Adicionar arquivos de tática</span><span data-l="tr">7. Taktik dosyaları ekle</span><span data-l="zh-Hans">7. 添加战术文件</span></h2>
     <img class="shot small" src="tactic.jpg" alt="Add tactic window">
     <ol data-l="en">
       <li>Click <b class="k">Add tactic</b> at the top.</li>
@@ -280,13 +857,53 @@
       <li>위쪽 <b class="k">전술 넣기</b>를 눌러요.</li>
       <li><b>전술</b> 또는 <b>세트피스</b>를 고르고, <code>.fmf</code> 파일을 골라요(여러 개도 돼요).</li>
       <li><b>아이패드에 넣기</b>를 눌러요. FM을 다시 켜면 전술 불러오기에 보여요.</li>
+    </ol><ol data-l="de">
+      <li>Klicke oben auf <b class="k">Taktik hinzufügen</b>.</li>
+      <li>Wähle <b>Taktiken</b> oder <b>Standardsituationen</b> und dann eine oder mehrere <code>.fmf</code>-Dateien.</li>
+      <li>Klicke auf <b>Zum iPad hinzufügen</b>. Starte FM neu, dann erscheint die Taktik unter „Import Tactic“.</li>
+    </ol><ol data-l="es">
+      <li>Haz clic en <b class="k">Añadir táctica</b> arriba.</li>
+      <li>Elige <b>Tácticas</b> o <b>Jugadas a balón parado</b> y luego uno o más archivos <code>.fmf</code>.</li>
+      <li>Haz clic en <b>Añadir al iPad</b>. Reinicia FM y la táctica aparecerá en «Import Tactic».</li>
+    </ol><ol data-l="fr">
+      <li>Clique sur <b class="k">Ajouter une tactique</b> en haut.</li>
+      <li>Choisis <b>Tactiques</b> ou <b>Coups de pied arrêtés</b>, puis sélectionne un ou plusieurs fichiers <code>.fmf</code>.</li>
+      <li>Clique sur <b>Ajouter à l'iPad</b>. Relance FM et la tactique apparaît dans « Import Tactic ».</li>
+    </ol><ol data-l="it">
+      <li>Fai clic su <b class="k">Aggiungi tattica</b> in alto.</li>
+      <li>Scegli <b>Tattiche</b> o <b>Calci piazzati</b>, poi seleziona uno o più file <code>.fmf</code>.</li>
+      <li>Fai clic su <b>Aggiungi all'iPad</b>. Riavvia FM e la tattica compare in "Import Tactic".</li>
+    </ol><ol data-l="ja">
+      <li>上部の<b class="k">戦術を追加</b>をクリックします。</li>
+      <li><b>戦術</b>または<b>セットプレー</b>を選び、<code>.fmf</code>ファイルを1つ以上選びます。</li>
+      <li><b>iPadに追加</b>をクリックします。FMを再起動すると、「Import Tactic」に戦術が表示されます。</li>
+    </ol><ol data-l="nl">
+      <li>Klik bovenaan op <b class="k">Tactiek toevoegen</b>.</li>
+      <li>Kies <b>Tactieken</b> of <b>Standaardsituaties</b> en kies daarna een of meer <code>.fmf</code>-bestanden.</li>
+      <li>Klik op <b>Toevoegen aan iPad</b>. Start FM opnieuw en de tactiek staat bij Import Tactic.</li>
+    </ol><ol data-l="pl">
+      <li>Kliknij <b class="k">Dodaj taktykę</b> u góry.</li>
+      <li>Wybierz <b>Taktyki</b> albo <b>Stałe fragmenty gry</b>, a potem wybierz jeden lub więcej plików <code>.fmf</code>.</li>
+      <li>Kliknij <b>Dodaj do iPada</b>. Uruchom FM ponownie, a taktyka pojawi się w Import Tactic.</li>
+    </ol><ol data-l="pt">
+      <li>Clique em <b class="k">Adicionar tática</b> no topo.</li>
+      <li>Escolha <b>Táticas</b> ou <b>Bolas paradas</b> e depois selecione um ou mais arquivos <code>.fmf</code>.</li>
+      <li>Clique em <b>Adicionar ao iPad</b>. Reinicie o FM e a tática aparece em Import Tactic.</li>
+    </ol><ol data-l="tr">
+      <li>Üstteki <b class="k">Taktik ekle</b>'ye tıkla.</li>
+      <li><b>Taktikler</b> ya da <b>Duran Toplar</b>'ı seç, sonra bir veya daha fazla <code>.fmf</code> dosyası seç.</li>
+      <li><b>iPad'e ekle</b>'ye tıkla. FM'i yeniden başlat, taktik Import Tactic içinde görünür.</li>
+    </ol><ol data-l="zh-Hans">
+      <li>点击顶部的<b class="k">添加战术</b>。</li>
+      <li>选择<b>战术</b>或<b>定位球</b>，然后选择一个或多个 <code>.fmf</code> 文件。</li>
+      <li>点击<b>添加到 iPad</b>。重启 FM 后，战术会出现在“Import Tactic”中。</li>
     </ol>
   </section>
 
   <section id="ipad">
-    <h2><span data-l="en">8. Use FMTED from your iPad</span><span data-l="ko">8. 아이패드에서 편집기 쓰기</span></h2>
+    <h2><span data-l="en">8. Use FMTED from your iPad</span><span data-l="ko">8. 아이패드에서 편집기 쓰기</span><span data-l="de">8. FMTED vom iPad aus nutzen</span><span data-l="es">8. Usar FMTED desde tu iPad</span><span data-l="fr">8. Utiliser FMTED depuis ton iPad</span><span data-l="it">8. Usa FMTED dall'iPad</span><span data-l="ja">8. iPadからFMTEDを使う</span><span data-l="nl">8. FMTED gebruiken vanaf je iPad</span><span data-l="pl">8. Używaj FMTED z iPada</span><span data-l="pt">8. Usar o FMTED pelo iPad</span><span data-l="tr">8. FMTED'i iPad'inden kullan</span><span data-l="zh-Hans">8. 在 iPad 上使用 FMTED</span></h2>
     <p data-l="en">You can edit right on your iPad. FMTED still runs on your computer, and you open the editor in iPad Safari.</p>
-    <p data-l="ko">아이패드에서 바로 고칠 수도 있어요. FMTED는 컴퓨터에서 켜 두고, 편집기를 아이패드 Safari로 여는 방식이에요.</p>
+    <p data-l="ko">아이패드에서 바로 고칠 수도 있어요. FMTED는 컴퓨터에서 켜 두고, 편집기를 아이패드 Safari로 여는 방식이에요.</p><p data-l="de">Du kannst direkt auf dem iPad bearbeiten. FMTED läuft weiter auf deinem Computer, und du öffnest den Editor in Safari auf dem iPad.</p><p data-l="es">Puedes editar directamente en tu iPad. FMTED sigue funcionando en tu ordenador y tú abres el editor en Safari en el iPad.</p><p data-l="fr">Tu peux modifier directement sur ton iPad. FMTED tourne toujours sur ton ordinateur, et tu ouvres l'éditeur dans Safari sur l'iPad.</p><p data-l="it">Puoi modificare direttamente sull'iPad. FMTED continua a girare sul computer e tu apri l'editor in Safari sull'iPad.</p><p data-l="ja">iPadで直接編集できます。FMTEDはパソコンで動いたままで、iPadのSafariでエディタを開きます。</p><p data-l="nl">Je kunt direct op je iPad bewerken. FMTED draait nog steeds op je computer, en je opent de editor in Safari op de iPad.</p><p data-l="pl">Możesz edytować prosto na iPadzie. FMTED nadal działa na komputerze, a edytor otwierasz w Safari na iPadzie.</p><p data-l="pt">Você pode editar direto no iPad. O FMTED continua rodando no seu computador, e você abre o editor no Safari do iPad.</p><p data-l="tr">Doğrudan iPad'inde düzenleme yapabilirsin. FMTED yine bilgisayarında çalışır, sen de düzenleyiciyi iPad'deki Safari'de açarsın.</p><p data-l="zh-Hans">你可以直接在 iPad 上编辑。FMTED 仍在电脑上运行，你只需在 iPad 的 Safari 中打开编辑器。</p>
     <ol data-l="en">
       <li>Keep FMTED running on your computer. The computer must stay on (not asleep) and be on the <b>same Wi-Fi</b> as the iPad.</li>
       <li>Find the editor address: on Mac, click the FM icon in the menu bar; on Windows, right-click the FM tray icon. It looks like <code>http://192.168.0.10:8765</code>.</li>
@@ -298,15 +915,65 @@
       <li>편집기 주소 확인: 맥은 메뉴 막대의 FM 아이콘을 누르고, 윈도우는 FM 아이콘을 오른쪽 클릭해요. <code>http://192.168.0.10:8765</code> 같은 주소가 보여요.</li>
       <li>그 주소를 <b>아이패드 Safari</b>에 입력해요. (팁: 홈 화면에 추가해 두면 편해요.)</li>
       <li>컴퓨터와 똑같이 고치면 돼요. <b>아이패드에 저장</b>을 누르기 전에 아이패드에서 FM을 위로 밀어 꺼 주세요.</li>
+    </ol><ol data-l="de">
+      <li>Lass FMTED auf deinem Computer laufen. Der Computer muss an bleiben (kein Ruhezustand) und im <b>selben WLAN</b> wie das iPad sein.</li>
+      <li>Finde die Editor-Adresse: Auf dem Mac klickst du auf das FM-Symbol in der Menüleiste, unter Windows rechtsklickst du auf das FM-Symbol im Infobereich. Sie sieht so aus: <code>http://192.168.0.10:8765</code>.</li>
+      <li>Gib diese Adresse in <b>Safari auf dem iPad</b> ein. (Tipp: Leg sie auf deinen Home-Bildschirm.)</li>
+      <li>Bearbeite genauso wie am Computer. Wisch FM auf dem iPad weg, bevor du auf <b>Auf iPad speichern</b> tippst.</li>
+    </ol><ol data-l="es">
+      <li>Deja FMTED abierto en tu ordenador. El ordenador tiene que seguir encendido (sin reposo) y estar en la <b>misma Wi-Fi</b> que el iPad.</li>
+      <li>Busca la dirección del editor: en Mac, haz clic en el icono FM de la barra de menús; en Windows, haz clic derecho en el icono FM de la bandeja. Se parece a <code>http://192.168.0.10:8765</code>.</li>
+      <li>Escribe esa dirección en <b>Safari en el iPad</b>. (Consejo: añádela a tu pantalla de inicio.)</li>
+      <li>Edita igual que en el ordenador. Antes de <b>Guardar en iPad</b>, cierra FM en el iPad deslizándolo.</li>
+    </ol><ol data-l="fr">
+      <li>Laisse FMTED ouvert sur ton ordinateur. L'ordinateur doit rester allumé (pas en veille) et être sur le <b>même Wi-Fi</b> que l'iPad.</li>
+      <li>Trouve l'adresse de l'éditeur : sur Mac, clique sur l'icône FM dans la barre des menus ; sur Windows, fais un clic droit sur l'icône FM de la zone de notification. Elle ressemble à <code>http://192.168.0.10:8765</code>.</li>
+      <li>Tape cette adresse dans <b>Safari sur l'iPad</b>. (Astuce : ajoute-la à ton écran d'accueil.)</li>
+      <li>Modifie comme sur l'ordinateur. Avant <b>Enregistrer sur l'iPad</b>, ferme FM sur l'iPad d'un balayage.</li>
+    </ol><ol data-l="it">
+      <li>Lascia FMTED aperto sul computer. Il computer deve restare acceso (non in stop) e sulla <b>stessa rete Wi-Fi</b> dell'iPad.</li>
+      <li>Trova l'indirizzo dell'editor: su Mac, fai clic sull'icona FM nella barra dei menu; su Windows, fai clic destro sull'icona FM nell'area di notifica. È simile a <code>http://192.168.0.10:8765</code>.</li>
+      <li>Scrivi quell'indirizzo in <b>Safari sull'iPad</b>. (Consiglio: aggiungilo alla schermata Home.)</li>
+      <li>Modifica come sul computer. Prima di <b>Salva su iPad</b>, chiudi FM sull'iPad scorrendolo via.</li>
+    </ol><ol data-l="ja">
+      <li>パソコンでFMTEDを起動したままにします。パソコンは電源を入れたまま（スリープにしない）で、iPadと<b>同じWi-Fi</b>につないでおく必要があります。</li>
+      <li>エディタのアドレスを確認します：Macではメニューバーの FM アイコンをクリック、Windowsでは FM のトレイアイコンを右クリックします。<code>http://192.168.0.10:8765</code>のような形です。</li>
+      <li>そのアドレスを<b>iPadのSafari</b>に入力します。（ヒント：ホーム画面に追加すると便利です。）</li>
+      <li>パソコンと同じように編集します。<b>iPadに保存</b>の前に、iPadでFMをスワイプして閉じてください。</li>
+    </ol><ol data-l="nl">
+      <li>Laat FMTED draaien op je computer. De computer moet aan blijven (niet in slaap) en op <b>hetzelfde wifi-netwerk</b> zitten als de iPad.</li>
+      <li>Zoek het adres van de editor: op Mac klik je op het FM-icoon in de menubalk; op Windows klik je met rechts op het FM-icoon in het systeemvak. Het ziet eruit als <code>http://192.168.0.10:8765</code>.</li>
+      <li>Typ dat adres in <b>Safari op de iPad</b>. (Tip: zet het op je beginscherm.)</li>
+      <li>Bewerk op dezelfde manier als op de computer. Veeg FM op de iPad dicht vóór <b>Opslaan op iPad (tik met FM gesloten)</b>.</li>
+    </ol><ol data-l="pl">
+      <li>Zostaw FMTED uruchomiony na komputerze. Komputer musi być włączony (nie uśpiony) i w <b>tej samej sieci Wi-Fi</b> co iPad.</li>
+      <li>Znajdź adres edytora: na Macu kliknij ikonę FM na pasku menu; na Windowsie kliknij prawym przyciskiem ikonę FM w zasobniku. Wygląda tak: <code>http://192.168.0.10:8765</code>.</li>
+      <li>Wpisz ten adres w <b>Safari na iPadzie</b>. (Wskazówka: dodaj go do ekranu początkowego.)</li>
+      <li>Edytuj tak samo jak na komputerze. Przed <b>Zapisz na iPadzie (dotknij, gdy FM jest zamknięty)</b> zamknij FM na iPadzie, przesuwając je w górę.</li>
+    </ol><ol data-l="pt">
+      <li>Deixe o FMTED rodando no computador. O computador precisa ficar ligado (sem entrar em repouso) e na <b>mesma rede Wi-Fi</b> que o iPad.</li>
+      <li>Encontre o endereço do editor: no Mac, clique no ícone FM na barra de menus; no Windows, clique com o botão direito no ícone FM da bandeja. Ele é parecido com <code>http://192.168.0.10:8765</code>.</li>
+      <li>Digite esse endereço no <b>Safari do iPad</b>. (Dica: adicione-o à Tela de Início.)</li>
+      <li>Edite do mesmo jeito que no computador. Antes de <b>Salvar no iPad (toque com o FM fechado)</b>, feche o FM no iPad deslizando-o para fora.</li>
+    </ol><ol data-l="tr">
+      <li>FMTED bilgisayarında açık kalsın. Bilgisayar açık olmalı (uyku modunda değil) ve iPad ile <b>aynı Wi-Fi</b> ağında olmalı.</li>
+      <li>Düzenleyici adresini bul: Mac'te menü çubuğundaki FM simgesine tıkla; Windows'ta tepsideki FM simgesine sağ tıkla. <code>http://192.168.0.10:8765</code> gibi görünür.</li>
+      <li>Bu adresi <b>iPad'deki Safari</b>'ye yaz. (İpucu: Ana Ekran'a ekle.)</li>
+      <li>Bilgisayardaki gibi düzenle. <b>iPad'e Kaydet (FM kapalıyken dokun)</b> öncesinde iPad'de FM'i kaydırıp kapat.</li>
+    </ol><ol data-l="zh-Hans">
+      <li>让 FMTED 在电脑上保持运行。电脑必须保持开机（不能休眠），并与 iPad 连接<b>同一个 Wi-Fi</b>。</li>
+      <li>查找编辑器地址：在 Mac 上点击菜单栏中的 FM 图标；在 Windows 上右键点击托盘中的 FM 图标。地址类似 <code>http://192.168.0.10:8765</code>。</li>
+      <li>在 <b>iPad 上的 Safari</b> 中输入该地址。（提示：可以添加到主屏幕。）</li>
+      <li>像在电脑上一样编辑。点击<b>保存到 iPad</b>之前，请在 iPad 上上滑关闭 FM。</li>
     </ol>
     <div class="tip" data-l="en">If Windows Firewall asked when you first ran FMTED, it must be allowed for Private networks, or the iPad can't open the editor.</div>
-    <div class="tip" data-l="ko">윈도우는 처음 실행할 때 방화벽 창에서 <b>개인 네트워크</b>를 허용해야 아이패드에서 편집기가 열려요.</div>
+    <div class="tip" data-l="ko">윈도우는 처음 실행할 때 방화벽 창에서 <b>개인 네트워크</b>를 허용해야 아이패드에서 편집기가 열려요.</div><div class="tip" data-l="de">Wenn die Windows-Firewall beim ersten Start von FMTED gefragt hat, muss es für private Netzwerke erlaubt sein, sonst kann das iPad den Editor nicht öffnen.</div><div class="tip" data-l="es">Si el Firewall de Windows te preguntó la primera vez que abriste FMTED, tiene que estar permitido en redes privadas; si no, el iPad no podrá abrir el editor.</div><div class="tip" data-l="fr">Si le pare-feu Windows t'a posé la question au premier lancement de FMTED, il doit être autorisé pour les réseaux privés, sinon l'iPad ne pourra pas ouvrir l'éditeur.</div><div class="tip" data-l="it">Se Windows Firewall te l'ha chiesto al primo avvio di FMTED, deve essere consentito per le reti private, altrimenti l'iPad non può aprire l'editor.</div><div class="tip" data-l="ja">初めてFMTEDを起動したときにWindowsファイアウォールの確認が出た場合は、「プライベート ネットワーク」で許可されている必要があります。許可されていないと、iPadからエディタを開けません。</div><div class="tip" data-l="nl">Vroeg Windows Firewall iets toen je FMTED voor het eerst startte? Dan moet het toegestaan zijn voor Particuliere netwerken, anders kan de iPad de editor niet openen.</div><div class="tip" data-l="pl">Jeśli przy pierwszym uruchomieniu FMTED Zapora systemu Windows o coś pytała, musi mieć zgodę dla Sieci prywatnych, inaczej iPad nie otworzy edytora.</div><div class="tip" data-l="pt">Se o Firewall do Windows perguntou algo na primeira vez que você abriu o FMTED, ele precisa estar permitido para Redes privadas, senão o iPad não consegue abrir o editor.</div><div class="tip" data-l="tr">FMTED'i ilk çalıştırdığında Windows Güvenlik Duvarı sorduysa, Özel ağlar için izin verilmiş olmalı; yoksa iPad düzenleyiciyi açamaz.</div><div class="tip" data-l="zh-Hans">如果首次运行 FMTED 时 Windows 防火墙弹出了询问，必须允许“专用网络”，否则 iPad 无法打开编辑器。</div>
   </section>
 
   <section id="update">
-    <h2><span data-l="en">9. Update to a new version</span><span data-l="ko">9. 새 버전으로 업데이트</span></h2>
+    <h2><span data-l="en">9. Update to a new version</span><span data-l="ko">9. 새 버전으로 업데이트</span><span data-l="de">9. Auf eine neue Version updaten</span><span data-l="es">9. Actualizar a una nueva versión</span><span data-l="fr">9. Passer à une nouvelle version</span><span data-l="it">9. Aggiorna a una nuova versione</span><span data-l="ja">9. 新しいバージョンへのアップデート</span><span data-l="nl">9. Updaten naar een nieuwe versie</span><span data-l="pl">9. Aktualizacja do nowej wersji</span><span data-l="pt">9. Atualizar para uma nova versão</span><span data-l="tr">9. Yeni sürüme güncelle</span><span data-l="zh-Hans">9. 更新到新版本</span></h2>
     <p data-l="en">From version 1.1, a green <b>⬆ Get new version</b> button appears at the top of the editor when an update is out.</p>
-    <p data-l="ko">1.1 버전부터는 새 버전이 나오면 편집기 위쪽에 초록색 <b>⬆ 새 버전 받기</b> 버튼이 떠요.</p>
+    <p data-l="ko">1.1 버전부터는 새 버전이 나오면 편집기 위쪽에 초록색 <b>⬆ 새 버전 받기</b> 버튼이 떠요.</p><p data-l="de">Ab Version 1.1 erscheint oben im Editor ein grüner Button <b>⬆ Neue Version holen</b>, sobald ein Update da ist.</p><p data-l="es">Desde la versión 1.1, aparece un botón verde <b>⬆ Obtener nueva versión</b> arriba en el editor cuando sale una actualización.</p><p data-l="fr">Depuis la version 1.1, un bouton vert <b>⬆ Obtenir la nouvelle version</b> apparaît en haut de l'éditeur quand une mise à jour est disponible.</p><p data-l="it">Dalla versione 1.1, quando esce un aggiornamento compare in alto nell'editor un pulsante verde <b>⬆ Scarica nuova versione</b>.</p><p data-l="ja">バージョン1.1からは、アップデートが公開されるとエディタ上部に緑色の<b>⬆ 新しいバージョンを入手</b>ボタンが表示されます。</p><p data-l="nl">Vanaf versie 1.1 verschijnt er bovenaan de editor een groene knop <b>⬆ Nieuwe versie downloaden</b> zodra er een update is.</p><p data-l="pl">Od wersji 1.1, gdy wyjdzie aktualizacja, u góry edytora pojawia się zielony przycisk <b>⬆ Pobierz nową wersję</b>.</p><p data-l="pt">A partir da versão 1.1, um botão verde <b>⬆ Baixar nova versão</b> aparece no topo do editor quando sai uma atualização.</p><p data-l="tr">Sürüm 1.1'den itibaren, bir güncelleme çıktığında düzenleyicinin üstünde yeşil bir <b>⬆ Yeni sürümü al</b> düğmesi görünür.</p><p data-l="zh-Hans">从 1.1 版开始，有新版本时编辑器顶部会出现绿色的<b>⬆ 获取新版本</b>按钮。</p>
     <ol data-l="en">
       <li>Click the button (or go to <a href="https://gumroad.com/library">gumroad.com/library</a>) and download the new file.</li>
       <li>Quit FMTED (FM icon → <b>Quit FMTED</b>).</li>
@@ -316,13 +983,53 @@
       <li>버튼을 누르거나 <a href="https://gumroad.com/library">gumroad.com/library</a> 에서 새 파일을 받아요.</li>
       <li>FMTED를 꺼요(FM 아이콘 → <b>FMTED 끝내기</b>).</li>
       <li>맥: 응용 프로그램의 FMTED를 새것으로 바꿔요. 윈도우: 새 폴더 압축을 풀고 그 안의 FMTED.exe를 실행해요.</li>
+    </ol><ol data-l="de">
+      <li>Klicke auf den Button (oder geh zu <a href="https://gumroad.com/library">gumroad.com/library</a>) und lade die neue Datei herunter.</li>
+      <li>Beende FMTED (FM-Symbol → <b>Quit FMTED</b>).</li>
+      <li>Mac: Ersetze FMTED im Ordner „Programme“ durch die neue Version. Windows: Entpacke den neuen Ordner und starte FMTED.exe daraus.</li>
+    </ol><ol data-l="es">
+      <li>Haz clic en el botón (o ve a <a href="https://gumroad.com/library">gumroad.com/library</a>) y descarga el archivo nuevo.</li>
+      <li>Cierra FMTED (icono FM → <b>Quit FMTED</b>).</li>
+      <li>Mac: sustituye FMTED en Aplicaciones por el nuevo. Windows: descomprime la carpeta nueva y ejecuta FMTED.exe desde ella.</li>
+    </ol><ol data-l="fr">
+      <li>Clique sur le bouton (ou va sur <a href="https://gumroad.com/library">gumroad.com/library</a>) et télécharge le nouveau fichier.</li>
+      <li>Quitte FMTED (icône FM → <b>Quit FMTED</b>).</li>
+      <li>Mac : remplace FMTED dans Applications par la nouvelle version. Windows : décompresse le nouveau dossier et lance FMTED.exe depuis celui-ci.</li>
+    </ol><ol data-l="it">
+      <li>Fai clic sul pulsante (o vai su <a href="https://gumroad.com/library">gumroad.com/library</a>) e scarica il nuovo file.</li>
+      <li>Chiudi FMTED (icona FM → <b>Quit FMTED</b>).</li>
+      <li>Mac: sostituisci FMTED in Applicazioni con quello nuovo. Windows: estrai la nuova cartella e avvia FMTED.exe da lì.</li>
+    </ol><ol data-l="ja">
+      <li>ボタンをクリックして（または<a href="https://gumroad.com/library">gumroad.com/library</a>を開いて）新しいファイルをダウンロードします。</li>
+      <li>FMTEDを終了します（FMアイコン → <b>Quit FMTED</b>）。</li>
+      <li>Mac：「アプリケーション」内のFMTEDを新しいものに置き換えます。Windows：新しいフォルダを解凍し、その中のFMTED.exeを実行します。</li>
+    </ol><ol data-l="nl">
+      <li>Klik op de knop (of ga naar <a href="https://gumroad.com/library">gumroad.com/library</a>) en download het nieuwe bestand.</li>
+      <li>Sluit FMTED af (FM-icoon → <b>Quit FMTED</b>).</li>
+      <li>Mac: vervang FMTED in Programma's door de nieuwe. Windows: pak de nieuwe map uit en start FMTED.exe daaruit.</li>
+    </ol><ol data-l="pl">
+      <li>Kliknij przycisk (albo wejdź na <a href="https://gumroad.com/library">gumroad.com/library</a>) i pobierz nowy plik.</li>
+      <li>Zamknij FMTED (ikona FM → <b>Quit FMTED</b>).</li>
+      <li>Mac: zastąp FMTED w Aplikacjach nową wersją. Windows: rozpakuj nowy folder i uruchom z niego FMTED.exe.</li>
+    </ol><ol data-l="pt">
+      <li>Clique no botão (ou acesse <a href="https://gumroad.com/library">gumroad.com/library</a>) e baixe o novo arquivo.</li>
+      <li>Feche o FMTED (ícone FM → <b>Quit FMTED</b>).</li>
+      <li>Mac: substitua o FMTED em Aplicativos pelo novo. Windows: descompacte a nova pasta e execute o FMTED.exe de dentro dela.</li>
+    </ol><ol data-l="tr">
+      <li>Düğmeye tıkla (ya da <a href="https://gumroad.com/library">gumroad.com/library</a> adresine git) ve yeni dosyayı indir.</li>
+      <li>FMTED'den çık (FM simgesi → <b>Quit FMTED</b>).</li>
+      <li>Mac: Uygulamalar'daki FMTED'i yenisiyle değiştir. Windows: yeni klasörü çıkar ve FMTED.exe'yi oradan çalıştır.</li>
+    </ol><ol data-l="zh-Hans">
+      <li>点击该按钮（或前往 <a href="https://gumroad.com/library">gumroad.com/library</a>）下载新文件。</li>
+      <li>退出 FMTED（FM 图标 → <b>Quit FMTED</b>）。</li>
+      <li>Mac：用新版本替换“应用程序”中的 FMTED。Windows：解压新文件夹，并运行其中的 FMTED.exe。</li>
     </ol>
     <div class="tip" data-l="en">Your license, My team and face choices are kept. You don't need to enter the license again.</div>
-    <div class="tip" data-l="ko">이용권, 내 팀, 얼굴 기록은 그대로 남아요. 이용권을 다시 넣지 않아도 돼요.</div>
+    <div class="tip" data-l="ko">이용권, 내 팀, 얼굴 기록은 그대로 남아요. 이용권을 다시 넣지 않아도 돼요.</div><div class="tip" data-l="de">Deine Lizenz, „Mein Team“ und deine Gesichter-Auswahl bleiben erhalten. Du musst die Lizenz nicht neu eingeben.</div><div class="tip" data-l="es">Tu licencia, «Mi equipo» y las caras que elegiste se conservan. No hace falta volver a introducir la licencia.</div><div class="tip" data-l="fr">Ta licence, Mon équipe et tes choix de visages sont conservés. Pas besoin de ressaisir la licence.</div><div class="tip" data-l="it">Licenza, La mia squadra e scelte dei volti vengono mantenute. Non devi reinserire la licenza.</div><div class="tip" data-l="ja">ライセンス、マイチーム、顔の選択はそのまま残ります。ライセンスを入力し直す必要はありません。</div><div class="tip" data-l="nl">Je licentie, Mijn team en gekozen gezichten blijven bewaard. Je hoeft de licentie niet opnieuw in te voeren.</div><div class="tip" data-l="pl">Twoja licencja, Moja drużyna i wybrane twarze zostają. Nie musisz ponownie wpisywać licencji.</div><div class="tip" data-l="pt">Sua licença, o Meu time e as escolhas de rosto são mantidos. Você não precisa inserir a licença de novo.</div><div class="tip" data-l="tr">Lisansın, Takımım ve yüz seçimlerin korunur. Lisansı tekrar girmen gerekmez.</div><div class="tip" data-l="zh-Hans">你的许可证、我的球队和头像选择都会保留，无需再次输入许可证。</div>
   </section>
 
   <section id="help">
-    <h2><span data-l="en">10. Problems and help</span><span data-l="ko">10. 문제가 생기면</span></h2>
+    <h2><span data-l="en">10. Problems and help</span><span data-l="ko">10. 문제가 생기면</span><span data-l="de">10. Probleme und Hilfe</span><span data-l="es">10. Problemas y ayuda</span><span data-l="fr">10. Problèmes et aide</span><span data-l="it">10. Problemi e aiuto</span><span data-l="ja">10. 困ったときは</span><span data-l="nl">10. Problemen en hulp</span><span data-l="pl">10. Problemy i pomoc</span><span data-l="pt">10. Problemas e ajuda</span><span data-l="tr">10. Sorunlar ve yardım</span><span data-l="zh-Hans">10. 常见问题与帮助</span></h2>
     <ul data-l="en">
       <li><b>My iPad or saves don't show up</b>: unlock the iPad, check the cable, and make sure it shows in Finder (Mac) or Apple Devices (Windows). Click <b>↻ Refresh</b>.</li>
       <li><b>Only a few teams in the picker</b>: update to version 1.1 or later.</li>
@@ -334,12 +1041,62 @@
       <li><b>팀 고르기 칸에 팀이 몇 개만 나와요</b>: 1.1 이상으로 업데이트해 주세요.</li>
       <li><b>고친 게 게임에 안 보여요</b>: 담기를 눌렀는지, 아이패드에 저장할 때 FM이 완전히 꺼져 있었는지, 가장 최근 커리어를 불러왔는지 확인해요.</li>
       <li><b>그래도 안 되면</b> 구매 뒤 FMTED에서 받은 메일에 답장해 주세요. 바로 도와드릴게요.</li>
+    </ul><ul data-l="de">
+      <li><b>Mein iPad oder meine Spielstände werden nicht angezeigt</b>: Entsperre das iPad, prüfe das Kabel und sieh nach, ob es im Finder (Mac) oder in Apple Devices (Windows) erscheint. Klicke auf <b>↻ Aktualisieren</b>.</li>
+      <li><b>Nur wenige Teams in der Auswahl</b>: Update auf Version 1.1 oder neuer.</li>
+      <li><b>Meine Änderungen sind nicht im Spiel</b>: Prüfe, ob du „Änderungen für diesen Spieler übernehmen“ geklickt hast, FM beim Klick auf „Auf iPad speichern“ komplett geschlossen war und du die neueste Karriere geladen hast.</li>
+      <li><b>Kommst du nicht weiter?</b> Antworte auf die E-Mail, die du nach dem Kauf von FMTED bekommen hast, und ich helfe dir.</li>
+    </ul><ul data-l="es">
+      <li><b>No aparecen mi iPad o mis partidas</b>: desbloquea el iPad, revisa el cable y comprueba que aparece en el Finder (Mac) o en Apple Devices (Windows). Haz clic en <b>↻ Actualizar</b>.</li>
+      <li><b>Solo hay unos pocos equipos en el selector</b>: actualiza a la versión 1.1 o posterior.</li>
+      <li><b>Mis cambios no están en el juego</b>: comprueba que hiciste clic en «Aplicar cambios a este jugador», que FM estaba cerrado del todo al hacer clic en «Guardar en iPad» y que cargaste la carrera más reciente.</li>
+      <li><b>¿Sigues atascado?</b> Responde al correo que recibiste de FMTED tras la compra y te ayudo.</li>
+    </ul><ul data-l="fr">
+      <li><b>Mon iPad ou mes sauvegardes n'apparaissent pas</b> : déverrouille l'iPad, vérifie le câble et assure-toi qu'il apparaît dans le Finder (Mac) ou dans Apple Devices (Windows). Clique sur <b>↻ Actualiser</b>.</li>
+      <li><b>Seulement quelques équipes dans le sélecteur</b> : passe à la version 1.1 ou plus récente.</li>
+      <li><b>Mes changements ne sont pas dans le jeu</b> : vérifie que tu as cliqué sur Appliquer les changements, que FM était complètement fermé quand tu as cliqué sur Enregistrer sur l'iPad, et que tu as chargé la dernière carrière.</li>
+      <li><b>Toujours bloqué ?</b> Réponds à l'e-mail reçu de FMTED après ton achat, et je t'aiderai.</li>
+    </ul><ul data-l="it">
+      <li><b>L'iPad o i salvataggi non compaiono</b>: sblocca l'iPad, controlla il cavo e verifica che compaia nel Finder (Mac) o in Apple Devices (Windows). Fai clic su <b>↻ Aggiorna</b>.</li>
+      <li><b>Solo poche squadre nel selettore</b>: aggiorna alla versione 1.1 o successiva.</li>
+      <li><b>Le modifiche non sono nel gioco</b>: controlla di aver fatto clic su Applica modifiche, che FM fosse del tutto chiuso quando hai fatto clic su Salva su iPad e di aver caricato la carriera più recente.</li>
+      <li><b>Ancora bloccato?</b> Rispondi all'email che hai ricevuto da FMTED dopo l'acquisto e ti aiuto io.</li>
+    </ul><ul data-l="ja">
+      <li><b>iPadやセーブが表示されない</b>：iPadのロックを解除し、ケーブルを確認して、Finder（Mac）またはApple Devices（Windows）に表示されているか確かめてください。<b>↻ 更新</b>をクリックします。</li>
+      <li><b>選択欄にチームが少ししか出ない</b>：バージョン1.1以降にアップデートしてください。</li>
+      <li><b>変更がゲームに反映されない</b>：「この選手の変更を適用」をクリックしたか、「iPadに保存」をクリックしたときにFMが完全に閉じていたか、最新のキャリアを読み込んだかを確認してください。</li>
+      <li><b>それでも解決しない？</b>購入後にFMTEDから届いたメールに返信してください。お手伝いします。</li>
+    </ul><ul data-l="nl">
+      <li><b>Mijn iPad of saves verschijnen niet</b>: ontgrendel de iPad, controleer de kabel en kijk of hij in Finder (Mac) of Apple Devices (Windows) staat. Klik op <b>↻ Vernieuwen</b>.</li>
+      <li><b>Maar een paar teams in de kiezer</b>: update naar versie 1.1 of nieuwer.</li>
+      <li><b>Mijn wijzigingen staan niet in het spel</b>: check of je op Wijzigingen voor deze speler toepassen hebt geklikt, FM helemaal dicht was toen je op Opslaan op iPad (tik met FM gesloten) klikte, en je de nieuwste carrière hebt geladen.</li>
+      <li><b>Kom je er nog niet uit?</b> Beantwoord de mail die je na je aankoop van FMTED kreeg, dan help ik je.</li>
+    </ul><ul data-l="pl">
+      <li><b>Nie widać mojego iPada ani zapisów</b>: odblokuj iPada, sprawdź kabel i upewnij się, że widać go w Finderze (Mac) lub Apple Devices (Windows). Kliknij <b>↻ Odśwież</b>.</li>
+      <li><b>W wyborze jest tylko kilka drużyn</b>: zaktualizuj do wersji 1.1 lub nowszej.</li>
+      <li><b>Moich zmian nie ma w grze</b>: sprawdź, czy kliknąłeś Zastosuj zmiany dla tego zawodnika, czy FM był całkowicie zamknięty, gdy klikałeś Zapisz na iPadzie (dotknij, gdy FM jest zamknięty), i czy wczytałeś najnowszą karierę.</li>
+      <li><b>Nadal masz problem?</b> Odpowiedz na maila od FMTED, który dostałeś po zakupie, a pomogę.</li>
+    </ul><ul data-l="pt">
+      <li><b>Meu iPad ou meus saves não aparecem</b>: desbloqueie o iPad, confira o cabo e veja se ele aparece no Finder (Mac) ou no Apple Devices (Windows). Clique em <b>↻ Atualizar</b>.</li>
+      <li><b>Só aparecem alguns times no seletor</b>: atualize para a versão 1.1 ou mais recente.</li>
+      <li><b>Minhas alterações não estão no jogo</b>: confira se você clicou em Aplicar alterações deste jogador, se o FM estava totalmente fechado quando você clicou em Salvar no iPad e se você carregou a carreira mais recente.</li>
+      <li><b>Ainda com problema?</b> Responda ao e-mail que você recebeu do FMTED depois da compra, e eu te ajudo.</li>
+    </ul><ul data-l="tr">
+      <li><b>iPad'im ya da kayıtlarım görünmüyor</b>: iPad'in kilidini aç, kabloyu kontrol et ve Finder'da (Mac) ya da Apple Devices'ta (Windows) göründüğünden emin ol. <b>↻ Yenile</b>'ye tıkla.</li>
+      <li><b>Seçicide sadece birkaç takım var</b>: sürüm 1.1 veya daha yenisine güncelle.</li>
+      <li><b>Değişikliklerim oyunda yok</b>: Bu oyuncu için değişiklikleri uygula'ya tıkladığından, iPad'e Kaydet'e tıklarken FM'in tamamen kapalı olduğundan ve en son kariyeri yüklediğinden emin ol.</li>
+      <li><b>Hâlâ takıldın mı?</b> Satın aldıktan sonra FMTED'den gelen e-postayı yanıtla, sana yardım edeyim.</li>
+    </ul><ul data-l="zh-Hans">
+      <li><b>看不到我的 iPad 或存档</b>：解锁 iPad，检查数据线，并确认它出现在 Finder（Mac）或 Apple Devices（Windows）中。点击<b>↻ 刷新</b>。</li>
+      <li><b>选择器里只有几支球队</b>：请更新到 1.1 或更高版本。</li>
+      <li><b>修改没有出现在游戏中</b>：请确认你点击了“应用该球员的修改”，点击“保存到 iPad”时 FM 已完全关闭，并且加载的是最新的生涯存档。</li>
+      <li><b>仍然无法解决？</b>回复你购买后收到的 FMTED 邮件，我会帮你解决。</li>
     </ul>
   </section>
 
   <footer>
     <span data-l="en">FMTED is an unofficial fan-made tool, not affiliated with Sports Interactive or SEGA. Your save never leaves your computer and iPad.</span>
-    <span data-l="ko">FMTED는 팬이 만든 비공식 도구로, Sports Interactive·SEGA와 관계없어요. 세이브는 내 컴퓨터와 아이패드 밖으로 나가지 않아요.</span>
+    <span data-l="ko">FMTED는 팬이 만든 비공식 도구로, Sports Interactive·SEGA와 관계없어요. 세이브는 내 컴퓨터와 아이패드 밖으로 나가지 않아요.</span><span data-l="de">FMTED ist ein inoffizielles Fan-Tool und steht in keiner Verbindung zu Sports Interactive oder SEGA. Dein Spielstand verlässt nie deinen Computer und dein iPad.</span><span data-l="es">FMTED es una herramienta no oficial hecha por fans, sin relación con Sports Interactive ni SEGA. Tu partida nunca sale de tu ordenador ni de tu iPad.</span><span data-l="fr">FMTED est un outil non officiel fait par un fan, sans lien avec Sports Interactive ou SEGA. Ta sauvegarde ne quitte jamais ton ordinateur et ton iPad.</span><span data-l="it">FMTED è uno strumento non ufficiale creato da un fan, non affiliato a Sports Interactive o SEGA. Il tuo salvataggio non lascia mai il tuo computer e il tuo iPad.</span><span data-l="ja">FMTEDは非公式のファンメイドツールで、Sports InteractiveおよびSEGAとは関係ありません。セーブデータがパソコンとiPadの外に出ることはありません。</span><span data-l="nl">FMTED is een onofficiële tool gemaakt door een fan, niet verbonden aan Sports Interactive of SEGA. Je save verlaat nooit je computer en iPad.</span><span data-l="pl">FMTED to nieoficjalne narzędzie stworzone przez fana, niezwiązane z Sports Interactive ani SEGA. Twój zapis nigdy nie opuszcza komputera i iPada.</span><span data-l="pt">O FMTED é uma ferramenta não oficial feita por fã, sem ligação com a Sports Interactive ou a SEGA. Seu save nunca sai do seu computador e do seu iPad.</span><span data-l="tr">FMTED, hayranlar tarafından yapılmış resmi olmayan bir araçtır; Sports Interactive veya SEGA ile bağlantısı yoktur. Kaydın asla bilgisayarından ve iPad'inden dışarı çıkmaz.</span><span data-l="zh-Hans">FMTED 是非官方的粉丝自制工具，与 Sports Interactive 和 SEGA 无关。你的存档永远不会离开你的电脑和 iPad。</span>
     · <a href="../">FMTED</a>
   </footer>
 </div>
