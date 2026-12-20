@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMTED – Editor de partidas de FM Touch para iPad (Mac &amp; Windows)</title>
+<meta name="description" content="FMTED es un editor de partidas de Football Manager Touch en iPad: atributos, CA/PA, contratos, lesiones, caras y tácticas desde Mac o Windows. Pago único $5.99.">
+<link rel="canonical" href="https://fluxus5775.github.io/fmted-site/es/">
+<link rel="alternate" hreflang="en" href="https://fluxus5775.github.io/fmted-site/">
+<link rel="alternate" hreflang="ko" href="https://fluxus5775.github.io/fmted-site/ko/">
+<link rel="alternate" hreflang="de" href="https://fluxus5775.github.io/fmted-site/de/">
+<link rel="alternate" hreflang="es" href="https://fluxus5775.github.io/fmted-site/es/">
+<link rel="alternate" hreflang="fr" href="https://fluxus5775.github.io/fmted-site/fr/">
+<link rel="alternate" hreflang="it" href="https://fluxus5775.github.io/fmted-site/it/">
+<link rel="alternate" hreflang="ja" href="https://fluxus5775.github.io/fmted-site/ja/">
+<link rel="alternate" hreflang="nl" href="https://fluxus5775.github.io/fmted-site/nl/">
+<link rel="alternate" hreflang="pl" href="https://fluxus5775.github.io/fmted-site/pl/">
+<link rel="alternate" hreflang="pt" href="https://fluxus5775.github.io/fmted-site/pt/">
+<link rel="alternate" hreflang="tr" href="https://fluxus5775.github.io/fmted-site/tr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fluxus5775.github.io/fmted-site/zh-Hans/">
+<link rel="alternate" hreflang="x-default" href="https://fluxus5775.github.io/fmted-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FMTED – Editor de partidas de FM Touch para iPad">
+<meta property="og:description" content="Edita tu partida de carrera de FM Touch en iPad desde tu Mac o PC con Windows: atributos, CA/PA, contratos, lesiones, caras y tácticas.">
+<meta property="og:url" content="https://fluxus5775.github.io/fmted-site/es/">
+<meta property="og:image" content="https://fluxus5775.github.io/fmted-site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FMTED",
+  "alternateName": ["FM Touch Editor", "FM Touch Save Editor"],
+  "description": "Save editor for Football Manager Touch on iPad. Runs on Mac or Windows and edits the save on your connected iPad.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "macOS 11+, Windows",
+  "url": "https://fluxus5775.github.io/fmted-site/",
+  "image": "https://fluxus5775.github.io/fmted-site/og.jpg",
+  "offers": {"@type": "Offer", "price": "5.99", "priceCurrency": "USD", "url": "https://fmted.gumroad.com/l/nooszl"}
+}
+</script>
+<style>
+  :root { --bg:#0e1420; --card:#161e2d; --line:#26314a; --text:#e8edf6; --muted:#9aa6bd; --green:#2f9e5b; --green2:#4ade80; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:56px 0 32px; }
+  .brand { font-weight:800; letter-spacing:.04em; color:var(--green2); font-size:15px; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.15; margin:10px 0 14px; }
+  .lead { color:var(--muted); font-size:19px; max-width:680px; margin:0 0 26px; }
+  .cta { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:700; padding:14px 26px; border-radius:10px; }
+  .cta:hover { background:#278a4f; }
+  .cta2 { display:inline-block; margin-left:10px; border:2px solid var(--green2); color:var(--green2); text-decoration:none; font-weight:700; padding:12px 22px; border-radius:10px; }
+  .cta2:hover { background:#13241c; }
+  @media (max-width:560px){ .cta2 { margin:10px 0 0; } }
+  .topnav { position:absolute; top:18px; right:20px; font-size:15px; font-weight:700; }
+  .topnav a { text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:6px 12px; background:var(--card); }
+  header { position:relative; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:6px 0 16px; }
+  @media (max-width:720px){ .flow { grid-template-columns:1fr 1fr; } }
+  .flow .st { background:var(--card); border:2px solid var(--green); border-radius:12px; padding:12px 14px; }
+  .flow .n { display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--green); color:#fff; font-weight:800; margin-bottom:4px; }
+  .flow .t { font-weight:800; }
+  .flow .d { color:var(--muted); font-size:14px; line-height:1.5; }
+  .sub { color:var(--muted); font-size:14px; margin-top:10px; }
+  section { padding:28px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
+  @media (max-width:760px){ .grid { grid-template-columns:1fr; } }
+  ul { padding-left:20px; margin:0; } li { margin:6px 0; }
+  img.shot { width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  .video { position:relative; aspect-ratio:9/16; max-width:340px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  ol { padding-left:22px; margin:0; } ol li { margin:6px 0; }
+  footer { padding:28px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+  a { color:var(--green2); }
+  .langsel { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:14px; margin-left:8px; }
+  .topnav { display:flex; align-items:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">FMTED</div>
+    <nav class="topnav"><a href="../guide/?lang=es">📖 Cómo usarlo</a><select class="langsel" aria-label="Idioma" onchange="try{localStorage.setItem('fmted_lang',this.value)}catch(e){};location.href='../'+(this.value==='en'?'':this.value+'/')"><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="zh-Hans">简体中文</option></select></nav>
+    <h1>Editor de partidas de FM Touch para iPad</h1>
+    <p class="lead">Football Manager Touch en iPad no tiene editor dentro del juego. FMTED llena ese hueco: funciona en tu Mac o PC con Windows y edita la partida de carrera de tu iPad conectado. Tras la primera configuración, puedes usarlo incluso desde Safari en el iPad.</p>
+    <a class="cta" href="https://fmted.gumroad.com/l/nooszl">Consigue FMTED, $5.99 pago único</a><a class="cta2" href="../guide/?lang=es">📖 Cómo usarlo</a>
+    <div class="sub">Mac y Windows (beta) vienen en la misma descarga. Ver jugadores es gratis.</div>
+  </header>
+
+  <section>
+    <div class="grid">
+      <div>
+        <h2>Qué puede hacer</h2>
+        <ul>
+          <li><b>Edita cualquier jugador:</b> todos los atributos, también los ocultos, además de CA / PA, altura, pierna buena y posiciones</li>
+          <li><b>Contratos:</b> fecha de vencimiento, salario, cláusula de rescisión</li>
+          <li><b>Borra lesiones</b> con un toque</li>
+          <li><b>Añade fotos de caras</b> desde tu propia carpeta, ideal para regens</li>
+          <li><b>Añade tácticas y archivos de jugadas a balón parado</b> al juego</li>
+          <li>Copia los atributos de otro jugador o devuelve a un jugador a como estaba</li>
+          <li>Tu plantilla, cedidos y listas de seguimiento de un vistazo</li>
+          <li><b>Copia de seguridad automática</b> de tu partida antes de cada guardado</li>
+          <li>12 idiomas</li>
+        </ul>
+      </div>
+      <img class="shot" src="../editor.jpg" width="727" height="900" alt="Pantalla del editor de jugadores de FMTED con CA, PA y todos los atributos de un portero">
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <div>
+        <h2>Míralo en 20 segundos</h2>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/i54qTWSBMxw" title="FMTED demo" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <h2>Qué necesitas</h2>
+        <div class="card">
+          <ul>
+          <li>Un Mac con Apple silicon (M1 o posterior) y macOS 11+, <b>o</b> un PC con Windows con la app Apple Devices o iTunes instalada (Windows es nuevo, por eso está en beta)</li>
+          <li>Un iPad con Football Manager Touch</li>
+          <li>Un cable USB para la primera conexión (después, por Wi-Fi)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto">
+    <h2>Cómo usarlo</h2>
+    <p>Cada vez que edites, sigue estos cuatro pasos en orden:</p>
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">Guarda la partida &amp; cierra FM</div><div class="d">En el iPad, guarda la partida y cierra FM por completo.</div></div>
+      <div class="st"><div class="n">2</div><div class="t">Cargar &amp; editar</div><div class="d">En FMTED, haz clic en <b>Cargar</b>, edita jugadores y luego haz clic en <b>Aplicar cambios a este jugador</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="t">Guardar en iPad</div><div class="d">Haz clic en <b>Guardar en iPad (pulsa con FM cerrado)</b>. FM tiene que seguir cerrado.</div></div>
+      <div class="st"><div class="n">4</div><div class="t">Abre FM, carga la partida</div><div class="d">Abre FM y carga tu carrera más reciente. Tus cambios estarán ahí.</div></div>
+    </div>
+    <a class="cta" href="../guide/?lang=es">Leer la guía completa</a>
+    <p class="sub">Configuración, editar jugadores y contratos, caras, tácticas, usarlo desde Safari en el iPad, actualizaciones. · <a href="../guide/FMTED-guide-es.pdf">Guía en PDF</a></p>
+  </section>
+
+  <section id="setup">
+    <h2>Primera configuración</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin-top:0">Mac</h3>
+        <ol>
+          <li>Descomprime y mueve <b>FMTED</b> a la carpeta Aplicaciones, luego ábrelo. Aparece un icono <b>FM</b> en la barra de menús y el editor se abre en tu navegador.</li>
+          <li>Conecta tu iPad con un cable, desbloquéalo y toca <b>Confiar</b>.</li>
+          <li>(Opcional, para usarlo sin cable) En el Finder, selecciona tu iPad y activa <b>Mostrar este iPad cuando haya conexión Wi-Fi</b>.</li>
+          <li>Haz clic en <b>Introducir licencia</b> y pega la clave del correo de tu compra.</li>
+        </ol>
+        <p class="sub">Para usarlo desde el iPad: haz clic en el icono FM de la barra de menús para ver la dirección (p. ej. http://192.168.0.10:8765) y ábrela en Safari en el iPad. Mantén el Mac despierto y en la misma red Wi-Fi.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Windows (beta)</h3>
+        <ol>
+          <li>Instala <b>Apple Devices</b> desde Microsoft Store (o iTunes desde apple.com). FMTED lo necesita para comunicarse con tu iPad.</li>
+          <li>Conecta tu iPad con un cable, desbloquéalo y toca <b>Confiar</b>. Abre Apple Devices una vez y comprueba que aparece tu iPad. (Opcional: activa ahí <b>Mostrar este iPad cuando haya conexión Wi-Fi</b>.)</li>
+          <li>Descomprime la carpeta donde quieras (p. ej. Documentos\FMTED) y ejecuta <b>FMTED.exe</b>. Si aparece SmartScreen, haz clic en <b>Más información → Ejecutar de todas formas</b>. Si el firewall pregunta, permite <b>Redes privadas</b>.</li>
+          <li>Aparece un icono <b>FM</b> en la bandeja del sistema y el editor se abre en tu navegador. Haz clic en <b>Introducir licencia</b> y pega tu clave.</li>
+        </ol>
+        <p class="sub">Para usarlo desde el iPad: haz clic derecho en el icono de la bandeja para ver la dirección y ábrela en Safari en el iPad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Seguro por diseño</h2>
+    <p>Tu partida nunca sale de tu propio ordenador y tu iPad. No se sube nada y no hace falta cuenta. FMTED hace una copia de seguridad automática antes de cada cambio.</p>
+    <p>Funciona con la versión actual de Football Manager Touch. Las futuras ediciones del juego no están incluidas.</p>
+  </section>
+
+  <footer>
+    FMTED es una herramienta no oficial hecha por fans y no está afiliada a Sports Interactive ni a SEGA. Football Manager es una marca registrada de sus propietarios.<br>
+    <a href="https://fmted.gumroad.com/l/nooszl">Gumroad</a> · <a href="../guide/?lang=es">Cómo usarlo</a> · <a href="https://www.youtube.com/@fmted.editor">YouTube</a>
+  </footer>
+</div>
+</body>
+</html>

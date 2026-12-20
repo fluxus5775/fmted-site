@@ -6,6 +6,19 @@
 <title>FMTED – FM Touch Save Editor for iPad (Mac &amp; Windows)</title>
 <meta name="description" content="FMTED is a save editor for Football Manager Touch on iPad. Edit player attributes, CA/PA, contracts and injuries, add faces and tactics from your Mac or Windows PC. One-time $5.99.">
 <link rel="canonical" href="https://fluxus5775.github.io/fmted-site/">
+<link rel="alternate" hreflang="en" href="https://fluxus5775.github.io/fmted-site/">
+<link rel="alternate" hreflang="ko" href="https://fluxus5775.github.io/fmted-site/ko/">
+<link rel="alternate" hreflang="de" href="https://fluxus5775.github.io/fmted-site/de/">
+<link rel="alternate" hreflang="es" href="https://fluxus5775.github.io/fmted-site/es/">
+<link rel="alternate" hreflang="fr" href="https://fluxus5775.github.io/fmted-site/fr/">
+<link rel="alternate" hreflang="it" href="https://fluxus5775.github.io/fmted-site/it/">
+<link rel="alternate" hreflang="ja" href="https://fluxus5775.github.io/fmted-site/ja/">
+<link rel="alternate" hreflang="nl" href="https://fluxus5775.github.io/fmted-site/nl/">
+<link rel="alternate" hreflang="pl" href="https://fluxus5775.github.io/fmted-site/pl/">
+<link rel="alternate" hreflang="pt" href="https://fluxus5775.github.io/fmted-site/pt/">
+<link rel="alternate" hreflang="tr" href="https://fluxus5775.github.io/fmted-site/tr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fluxus5775.github.io/fmted-site/zh-Hans/">
+<link rel="alternate" hreflang="x-default" href="https://fluxus5775.github.io/fmted-site/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FMTED – FM Touch Save Editor for iPad">
 <meta property="og:description" content="Edit your FM Touch career save on iPad from your Mac or Windows PC: attributes, CA/PA, contracts, injuries, faces, tactics.">
@@ -25,6 +38,15 @@
   "image": "https://fluxus5775.github.io/fmted-site/og.jpg",
   "offers": {"@type": "Offer", "price": "5.99", "priceCurrency": "USD", "url": "https://fmted.gumroad.com/l/nooszl"}
 }
+</script>
+<script>
+  (function () { // 처음 온 사람만, 기기 언어가 지원되면 그 언어 페이지로
+    try { if (localStorage.getItem('fmted_lang')) return; } catch (e) { return; }
+    if (/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
+    const L = ["en", "ko", "de", "es", "fr", "it", "ja", "nl", "pl", "pt", "tr", "zh-Hans"]; const navs = navigator.languages || [navigator.language];
+    for (const n of navs) { const x = (n||'').toLowerCase(); const c = x.startsWith('zh') ? 'zh-Hans' : x.split('-')[0];
+      if (c === 'en') return; if (L.includes(c)) { location.replace(c + '/' + location.hash); return; } }
+  })();
 </script>
 <style>
   :root { --bg:#0e1420; --card:#161e2d; --line:#26314a; --text:#e8edf6; --muted:#9aa6bd; --green:#2f9e5b; --green2:#4ade80; }
@@ -60,20 +82,21 @@
   .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
   ol { padding-left:22px; margin:0; } ol li { margin:6px 0; }
-  .ko { color:var(--muted); }
   footer { padding:28px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
   a { color:var(--green2); }
+  .langsel { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:14px; margin-left:8px; }
+  .topnav { display:flex; align-items:center; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">FMTED</div>
-    <nav class="topnav"><a href="guide/">📖 Guide · 사용법</a></nav>
+    <nav class="topnav"><a href="guide/?lang=en">📖 How to use</a><select class="langsel" aria-label="Language" onchange="try{localStorage.setItem('fmted_lang',this.value)}catch(e){};location.href=''+(this.value==='en'?'':this.value+'/')"><option value="en" selected>English</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="zh-Hans">简体中文</option></select></nav>
     <h1>FM Touch save editor for iPad</h1>
     <p class="lead">Football Manager Touch on iPad has no in-game editor. FMTED fills that gap: it runs on your Mac or Windows PC and edits the career save on your connected iPad. After the first setup you can even use it from iPad Safari.</p>
-    <a class="cta" href="https://fmted.gumroad.com/l/nooszl">Get FMTED, $5.99 one-time</a><a class="cta2" href="guide/">📖 How to use · 사용법</a>
-    <div class="sub">Mac and Windows (beta) are both in the download. Viewing players is free. · <a href="guide/">How to use (guide)</a> · <a href="guide/?lang=ko">사용법</a></div>
+    <a class="cta" href="https://fmted.gumroad.com/l/nooszl">Get FMTED, $5.99 one-time</a><a class="cta2" href="guide/?lang=en">📖 How to use</a>
+    <div class="sub">Mac and Windows (beta) are both in the download. Viewing players is free.</div>
   </header>
 
   <section>
@@ -83,7 +106,7 @@
         <ul>
           <li><b>Edit any player:</b> every attribute, including hidden ones, plus CA / PA, height, footedness and positions</li>
           <li><b>Contracts:</b> expiry date, wage, release clause</li>
-          <li><b>Heal injuries</b> in one tap</li>
+          <li><b>Clear injuries</b> in one tap</li>
           <li><b>Add face photos</b> from your own folder, great for regens</li>
           <li><b>Add tactics and set-piece files</b> to the game</li>
           <li>Copy another player's attributes, or reset a player to how he was</li>
@@ -108,33 +131,26 @@
         <h2>What you need</h2>
         <div class="card">
           <ul>
-            <li>A Mac with Apple silicon (M1 or later) and macOS 11+, <b>or</b> a Windows PC with the Apple Devices app or iTunes installed (Windows is new, so it's marked beta)</li>
-            <li>An iPad with Football Manager Touch</li>
-            <li>A USB cable for the first connection (Wi-Fi after that)</li>
+          <li>A Mac with Apple silicon (M1 or later) and macOS 11+, <b>or</b> a Windows PC with the Apple Devices app or iTunes installed (Windows is new, so it's marked beta)</li>
+          <li>An iPad with Football Manager Touch</li>
+          <li>A USB cable for the first connection (Wi-Fi after that)</li>
           </ul>
         </div>
-        <h2 style="margin-top:22px">How it works</h2>
-        <ol>
-          <li>Save your game in FM and fully close FM on the iPad.</li>
-          <li>Open FMTED on your computer (or its address in iPad Safari).</li>
-          <li>Pick your save, edit players, press <b>Save to iPad</b>.</li>
-          <li>Open FM and load your career. Done.</li>
-        </ol>
       </div>
     </div>
   </section>
 
   <section id="howto">
-    <h2>How to use <span class="ko" style="font-weight:600">· 사용법</span></h2>
+    <h2>How to use</h2>
     <p>Every time you edit, follow these four steps in order:</p>
     <div class="flow">
-      <div class="st"><div class="n">1</div><div class="t">Save &amp; close FM</div><div class="d">On the iPad, save your game and fully close FM.<br><span class="ko">게임 저장하고 FM 끄기</span></div></div>
-      <div class="st"><div class="n">2</div><div class="t">Load &amp; edit</div><div class="d">In FMTED, click Load, edit, then Apply changes.<br><span class="ko">불러와서 고치고 담기</span></div></div>
-      <div class="st"><div class="n">3</div><div class="t">Save to iPad</div><div class="d">Click Save to iPad. FM must still be closed.<br><span class="ko">아이패드에 저장</span></div></div>
-      <div class="st"><div class="n">4</div><div class="t">Open FM, load game</div><div class="d">Open FM and load your latest career.<br><span class="ko">FM 켜서 게임 불러오기</span></div></div>
+      <div class="st"><div class="n">1</div><div class="t">Save &amp; close FM</div><div class="d">On the iPad, save your game and fully close FM.</div></div>
+      <div class="st"><div class="n">2</div><div class="t">Load &amp; edit</div><div class="d">In FMTED, click <b>Load</b>, edit players, then click <b>Apply changes for this player</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="t">Save to iPad</div><div class="d">Click <b>Save to iPad (tap with FM closed)</b>. FM must still be closed.</div></div>
+      <div class="st"><div class="n">4</div><div class="t">Open FM, load game</div><div class="d">Open FM and load your latest career. Your changes are there.</div></div>
     </div>
-    <a class="cta" href="guide/">Read the full guide</a><a class="cta2" href="guide/?lang=ko">전체 사용법 보기 (한국어)</a>
-    <p class="sub">Setup, editing players and contracts, faces, tactics, using it from iPad Safari, updating. PDF: <a href="guide/FMTED-guide-en.pdf">English</a> · <a href="guide/FMTED-guide-ko.pdf">한국어</a></p>
+    <a class="cta" href="guide/?lang=en">Read the full guide</a>
+    <p class="sub">Setup, editing players and contracts, faces, tactics, using it from iPad Safari, updating. · <a href="guide/FMTED-guide-en.pdf">Guide as PDF</a></p>
   </section>
 
   <section id="setup">
@@ -169,14 +185,9 @@
     <p>Works with the current Football Manager Touch release. Future editions of the game are not included.</p>
   </section>
 
-  <section class="ko" lang="ko">
-    <h2>한국어 안내</h2>
-    <p>FMTED는 아이패드 풋볼매니저 터치(FM 터치) 세이브 에디터예요. 맥이나 윈도우 PC에서 선수 능력치, CA·PA, 계약, 부상을 고치고 얼굴 사진과 전술 파일을 넣을 수 있어요. 한 번 구매 $5.99, 맥판과 윈도우판(베타)이 함께 들어 있어요. <a href="https://youtube.com/shorts/YrKAdUz8heo">한국어 시연 영상</a> · <a href="https://fmted.gumroad.com/l/nooszl">구매하기</a> · <a href="guide/?lang=ko"><b>사용법 보기</b></a></p>
-  </section>
-
   <footer>
     FMTED is an unofficial fan-made tool and is not affiliated with Sports Interactive or SEGA. Football Manager is a trademark of its owners.<br>
-    <a href="https://fmted.gumroad.com/l/nooszl">Gumroad</a> · <a href="guide/">Guide / 사용법</a> · <a href="https://www.youtube.com/@fmted.editor">YouTube</a>
+    <a href="https://fmted.gumroad.com/l/nooszl">Gumroad</a> · <a href="guide/?lang=en">How to use</a> · <a href="https://www.youtube.com/@fmted.editor">YouTube</a>
   </footer>
 </div>
 </body>

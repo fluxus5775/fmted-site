@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMTED – 아이패드 FM 터치 세이브 에디터 (맥·윈도우)</title>
+<meta name="description" content="FMTED는 아이패드 풋볼매니저 터치(FM 터치) 세이브 에디터예요. 맥이나 윈도우 PC에서 선수 능력치, CA·PA, 계약, 부상을 고치고 얼굴과 전술을 넣어요. 한 번 구매 $5.99.">
+<link rel="canonical" href="https://fluxus5775.github.io/fmted-site/ko/">
+<link rel="alternate" hreflang="en" href="https://fluxus5775.github.io/fmted-site/">
+<link rel="alternate" hreflang="ko" href="https://fluxus5775.github.io/fmted-site/ko/">
+<link rel="alternate" hreflang="de" href="https://fluxus5775.github.io/fmted-site/de/">
+<link rel="alternate" hreflang="es" href="https://fluxus5775.github.io/fmted-site/es/">
+<link rel="alternate" hreflang="fr" href="https://fluxus5775.github.io/fmted-site/fr/">
+<link rel="alternate" hreflang="it" href="https://fluxus5775.github.io/fmted-site/it/">
+<link rel="alternate" hreflang="ja" href="https://fluxus5775.github.io/fmted-site/ja/">
+<link rel="alternate" hreflang="nl" href="https://fluxus5775.github.io/fmted-site/nl/">
+<link rel="alternate" hreflang="pl" href="https://fluxus5775.github.io/fmted-site/pl/">
+<link rel="alternate" hreflang="pt" href="https://fluxus5775.github.io/fmted-site/pt/">
+<link rel="alternate" hreflang="tr" href="https://fluxus5775.github.io/fmted-site/tr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fluxus5775.github.io/fmted-site/zh-Hans/">
+<link rel="alternate" hreflang="x-default" href="https://fluxus5775.github.io/fmted-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FMTED – 아이패드 FM 터치 세이브 에디터">
+<meta property="og:description" content="맥이나 윈도우 PC에서 아이패드 FM 터치 커리어 세이브를 고쳐요: 능력치, CA·PA, 계약, 부상, 얼굴, 전술.">
+<meta property="og:url" content="https://fluxus5775.github.io/fmted-site/ko/">
+<meta property="og:image" content="https://fluxus5775.github.io/fmted-site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FMTED",
+  "alternateName": ["FM Touch Editor", "FM Touch Save Editor"],
+  "description": "Save editor for Football Manager Touch on iPad. Runs on Mac or Windows and edits the save on your connected iPad.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "macOS 11+, Windows",
+  "url": "https://fluxus5775.github.io/fmted-site/",
+  "image": "https://fluxus5775.github.io/fmted-site/og.jpg",
+  "offers": {"@type": "Offer", "price": "5.99", "priceCurrency": "USD", "url": "https://fmted.gumroad.com/l/nooszl"}
+}
+</script>
+<style>
+  :root { --bg:#0e1420; --card:#161e2d; --line:#26314a; --text:#e8edf6; --muted:#9aa6bd; --green:#2f9e5b; --green2:#4ade80; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:56px 0 32px; }
+  .brand { font-weight:800; letter-spacing:.04em; color:var(--green2); font-size:15px; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.15; margin:10px 0 14px; }
+  .lead { color:var(--muted); font-size:19px; max-width:680px; margin:0 0 26px; }
+  .cta { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:700; padding:14px 26px; border-radius:10px; }
+  .cta:hover { background:#278a4f; }
+  .cta2 { display:inline-block; margin-left:10px; border:2px solid var(--green2); color:var(--green2); text-decoration:none; font-weight:700; padding:12px 22px; border-radius:10px; }
+  .cta2:hover { background:#13241c; }
+  @media (max-width:560px){ .cta2 { margin:10px 0 0; } }
+  .topnav { position:absolute; top:18px; right:20px; font-size:15px; font-weight:700; }
+  .topnav a { text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:6px 12px; background:var(--card); }
+  header { position:relative; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:6px 0 16px; }
+  @media (max-width:720px){ .flow { grid-template-columns:1fr 1fr; } }
+  .flow .st { background:var(--card); border:2px solid var(--green); border-radius:12px; padding:12px 14px; }
+  .flow .n { display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--green); color:#fff; font-weight:800; margin-bottom:4px; }
+  .flow .t { font-weight:800; }
+  .flow .d { color:var(--muted); font-size:14px; line-height:1.5; }
+  .sub { color:var(--muted); font-size:14px; margin-top:10px; }
+  section { padding:28px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
+  @media (max-width:760px){ .grid { grid-template-columns:1fr; } }
+  ul { padding-left:20px; margin:0; } li { margin:6px 0; }
+  img.shot { width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  .video { position:relative; aspect-ratio:9/16; max-width:340px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  ol { padding-left:22px; margin:0; } ol li { margin:6px 0; }
+  footer { padding:28px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+  a { color:var(--green2); }
+  .langsel { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:14px; margin-left:8px; }
+  .topnav { display:flex; align-items:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">FMTED</div>
+    <nav class="topnav"><a href="../guide/?lang=ko">📖 사용법</a><select class="langsel" aria-label="언어" onchange="try{localStorage.setItem('fmted_lang',this.value)}catch(e){};location.href='../'+(this.value==='en'?'':this.value+'/')"><option value="en">English</option><option value="ko" selected>한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="zh-Hans">简体中文</option></select></nav>
+    <h1>아이패드 FM 터치 세이브 에디터</h1>
+    <p class="lead">아이패드 풋볼매니저 터치에는 게임 안 에디터가 없어요. FMTED가 그 빈자리를 채워요. 맥이나 윈도우 PC에서 켜면, 연결된 아이패드의 커리어 세이브를 고칠 수 있어요. 처음 설정을 마치면 아이패드 Safari에서도 쓸 수 있어요.</p>
+    <a class="cta" href="https://fmted.gumroad.com/l/nooszl">FMTED 사기, 한 번 결제 $5.99</a><a class="cta2" href="../guide/?lang=ko">📖 사용법</a>
+    <div class="sub">맥판과 윈도우판(베타)이 함께 들어 있어요. 선수 보기는 무료예요.</div>
+  </header>
+
+  <section>
+    <div class="grid">
+      <div>
+        <h2>할 수 있는 것</h2>
+        <ul>
+          <li><b>모든 선수 고치기:</b> 숨은 능력치까지 모든 능력치, CA / PA, 키, 주발, 포지션</li>
+          <li><b>계약:</b> 만료일, 주급, 최소 방출 금액</li>
+          <li><b>부상 없애기</b>를 한 번에</li>
+          <li><b>얼굴 사진 넣기:</b> 내 사진 폴더에서, 생성 선수(뉴젠)에 딱 좋아요</li>
+          <li><b>전술·세트피스 파일</b>을 게임에 넣기</li>
+          <li>다른 선수 능력치 가져오기, 선수를 처음 상태로 되돌리기</li>
+          <li>내 팀, 임대 보낸 선수, 영입 명단을 한눈에</li>
+          <li>저장할 때마다 세이브를 <b>자동 백업</b></li>
+          <li>12개 언어</li>
+        </ul>
+      </div>
+      <img class="shot" src="../editor.jpg" width="727" height="900" alt="골키퍼의 CA, PA와 모든 능력치가 보이는 FMTED 선수 편집 화면">
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <div>
+        <h2>20초 만에 보기</h2>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/YrKAdUz8heo" title="FMTED demo" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <h2>필요한 것</h2>
+        <div class="card">
+          <ul>
+          <li>애플 실리콘(M1 이상)·macOS 11 이상 맥, <b>또는</b> Apple Devices 앱이나 iTunes가 설치된 윈도우 PC (윈도우판은 새로 나와서 베타예요)</li>
+          <li>풋볼매니저 터치가 있는 아이패드</li>
+          <li>처음 연결할 USB 케이블 (그다음부터는 Wi-Fi로)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto">
+    <h2>사용법</h2>
+    <p>고칠 때마다 이 네 단계를 순서대로 해 주세요.</p>
+    <div class="flow">
+      <div class="st"><div class="n">1</div><div class="t">게임 저장하고 FM 끄기</div><div class="d">아이패드에서 게임을 저장하고, FM을 완전히 꺼요.</div></div>
+      <div class="st"><div class="n">2</div><div class="t">불러와서 고치기</div><div class="d">FMTED에서 <b>불러오기</b>를 누르고 선수를 고친 뒤 <b>이 선수 고친 내용 담기</b>를 눌러요.</div></div>
+      <div class="st"><div class="n">3</div><div class="t">아이패드에 저장</div><div class="d"><b>아이패드에 저장 (FM 끄고 누르기)</b>를 눌러요. 이때도 FM은 꺼져 있어야 해요.</div></div>
+      <div class="st"><div class="n">4</div><div class="t">FM 켜서 게임 불러오기</div><div class="d">FM을 켜고 가장 최근 커리어를 불러오면 고친 내용이 들어가 있어요.</div></div>
+    </div>
+    <a class="cta" href="../guide/?lang=ko">전체 사용법 보기</a>
+    <p class="sub">처음 설정, 선수·계약 고치기, 얼굴, 전술, 아이패드 Safari에서 쓰기, 업데이트까지 담았어요. · <a href="../guide/FMTED-guide-ko.pdf">사용법 PDF</a></p>
+  </section>
+
+  <section id="setup">
+    <h2>처음 한 번 설정</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin-top:0">Mac</h3>
+        <ol>
+          <li>압축을 풀고 <b>FMTED</b>를 응용 프로그램 폴더로 옮긴 뒤 열어요. 메뉴 막대에 <b>FM</b> 아이콘이 생기고, 브라우저에 편집기가 열려요.</li>
+          <li>아이패드를 케이블로 연결하고, 잠금을 풀어 <b>신뢰</b>를 눌러요.</li>
+          <li>(선택, 케이블 없이 쓰려면) Finder에서 아이패드를 고르고 <b>Wi-Fi에 연결되었을 때 이 iPad 보기</b>를 켜요.</li>
+          <li><b>이용권 넣기</b>를 누르고 구매 메일에 있는 이용권 번호를 붙여 넣어요.</li>
+        </ol>
+        <p class="sub">아이패드에서 쓰려면: 메뉴 막대의 FM 아이콘을 눌러 주소(예: http://192.168.0.10:8765)를 확인하고, 아이패드 Safari에서 열어요. 맥은 잠자기 상태가 아니고 같은 Wi-Fi에 있어야 해요.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Windows (beta)</h3>
+        <ol>
+          <li>Microsoft Store에서 <b>Apple Devices</b> 앱을 설치해요(또는 apple.com에서 iTunes). FMTED가 아이패드와 이야기하려면 꼭 필요해요.</li>
+          <li>아이패드를 케이블로 연결하고 잠금을 풀어 <b>신뢰</b>를 눌러요. Apple Devices를 한 번 열어 아이패드가 보이는지 확인해요. (선택: 거기서 <b>Wi-Fi에서 이 iPad 보기</b>를 켜요.)</li>
+          <li>압축을 아무 곳에나 풀고(예: 문서\FMTED) <b>FMTED.exe</b>를 실행해요. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크</b>를 허용해요.</li>
+          <li>화면 오른쪽 아래(시계 옆)에 <b>FM</b> 아이콘이 생기고, 브라우저에 편집기가 열려요. <b>이용권 넣기</b>를 누르고 이용권 번호를 붙여 넣어요.</li>
+        </ol>
+        <p class="sub">아이패드에서 쓰려면: FM 아이콘을 오른쪽 클릭해 주소를 확인하고, 아이패드 Safari에서 열어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>안전하게 만들었어요</h2>
+    <p>세이브는 내 컴퓨터와 아이패드 밖으로 나가지 않아요. 아무것도 올리지 않고, 계정도 필요 없어요. 고칠 때마다 FMTED가 세이브를 먼저 자동 백업해요.</p>
+    <p>지금 나와 있는 풋볼매니저 터치에서 써요. 앞으로 나올 새 시즌 게임은 포함되지 않아요.</p>
+  </section>
+
+  <footer>
+    FMTED는 팬이 만든 비공식 도구로, Sports Interactive·SEGA와 관계없어요. Football Manager는 해당 회사의 상표예요.<br>
+    <a href="https://fmted.gumroad.com/l/nooszl">Gumroad</a> · <a href="../guide/?lang=ko">사용법</a> · <a href="https://www.youtube.com/@fmted.editor">YouTube</a>
+  </footer>
+</div>
+</body>
+</html>
