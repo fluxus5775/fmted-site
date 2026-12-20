@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMTED guide – how to use the FM Touch save editor</title>
+<meta name="description" content="How to use FMTED, the FM Touch save editor for iPad: first setup on Mac or Windows, editing players, contracts, faces and tactics, using it from iPad Safari, and updating.">
+<link rel="canonical" href="https://fluxus5775.github.io/fmted-site/guide/">
+<style>
+  :root { --bg:#0e1420; --card:#161e2d; --line:#26314a; --text:#e8edf6; --muted:#9aa6bd; --green:#2f9e5b; --green2:#4ade80; --warn:#f5b84a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { padding:40px 0 18px; }
+  .brand { font-weight:800; letter-spacing:.04em; color:var(--green2); font-size:15px; text-decoration:none; }
+  h1 { font-size:clamp(28px,4.5vw,40px); line-height:1.2; margin:8px 0 10px; }
+  .lead { color:var(--muted); margin:0 0 16px; }
+  .lang { display:flex; gap:8px; margin:6px 0 4px; }
+  .lang button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 14px; font:inherit; font-size:15px; cursor:pointer; }
+  .lang button.on { background:var(--green); border-color:var(--green); color:#fff; font-weight:700; }
+  nav.toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 20px; margin:16px 0 8px; }
+  nav.toc ol { margin:0; padding-left:22px; columns:2; column-gap:30px; }
+  @media (max-width:640px){ nav.toc ol { columns:1; } }
+  section { padding:26px 0; border-top:1px solid var(--line); }
+  h2 { font-size:23px; margin:0 0 12px; }
+  h3 { font-size:18px; margin:18px 0 8px; }
+  ol, ul { padding-left:22px; margin:0 0 10px; } li { margin:6px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:12px 0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:720px){ .two { grid-template-columns:1fr; } }
+  .two .card { margin:0; }
+  img.shot { width:100%; border-radius:10px; border:1px solid var(--line); display:block; margin:12px 0 4px; }
+  img.small { max-width:440px; }
+  .cap { color:var(--muted); font-size:14px; margin:0 0 8px; }
+  .tip { border-left:3px solid var(--green2); padding:8px 14px; background:#13241c; border-radius:0 8px 8px 0; margin:12px 0; }
+  .warn { border-left:3px solid var(--warn); padding:8px 14px; background:#2a2312; border-radius:0 8px 8px 0; margin:12px 0; }
+  b.k { background:#22304a; border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-weight:600; white-space:nowrap; }
+  code { background:#22304a; border-radius:5px; padding:1px 6px; font-size:15px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0 6px; }
+  @media (max-width:720px){ .flow { grid-template-columns:1fr; } }
+  .flow .st { background:var(--card); border:2px solid var(--green); border-radius:12px; padding:14px 14px 12px; position:relative; }
+  .flow .n { display:inline-block; width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background:var(--green); color:#fff; font-weight:800; margin-bottom:6px; }
+  .flow .t { font-weight:800; font-size:17px; margin-bottom:4px; }
+  .flow .d { color:var(--muted); font-size:15px; line-height:1.5; }
+  .flow .where { font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--green2); text-transform:uppercase; }
+  .must { font-size:20px; margin:22px 0 0; }
+  footer { padding:26px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+  a { color:var(--green2); }
+  [data-l] { display:none; }
+  html[data-lang="ko"] [data-l="ko"], html[data-lang="en"] [data-l="en"] { display:revert; }
+  html[data-lang="ko"] .flow[data-l="ko"], html[data-lang="en"] .flow[data-l="en"] { display:grid; }
+  @media print {
+    @page { size:A4; margin:14mm 12mm; }
+    body { background:#fff; color:#111; font-size:13px; }
+    :root { --card:#f4f6f9; --line:#d5dbe5; --text:#111; --muted:#555; --green2:#1f7a45; }
+    .lang, nav.toc { display:none !important; }
+    .tip { background:#eaf6ef; } .warn { background:#fff4dd; }
+    b.k, code { background:#e8ecf3; }
+    section { padding:14px 0; break-inside:auto; }
+    img.shot, .card, .flow .st, .tip, .warn { break-inside:avoid; }
+    h2 { break-after:avoid; }
+    .flow { grid-template-columns:repeat(4,1fr) !important; }
+    a { color:#1f7a45; }
+  }
+</style>
+<script>
+  (function () {
+    const q = new URLSearchParams(location.search).get('lang');
+    const saved = (() => { try { return localStorage.getItem('fmted_guide_lang'); } catch (e) { return null; } })();
+    const nav = (navigator.language || 'en').toLowerCase();
+    document.documentElement.dataset.lang = q || saved || (nav.startsWith('ko') ? 'ko' : 'en');
+  })();
+  function setLang(l) {
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+    try { localStorage.setItem('fmted_guide_lang', l); } catch (e) {}
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+  }
+  document.addEventListener('DOMContentLoaded', () => setLang(document.documentElement.dataset.lang));
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">FMTED</a>
+    <h1><span data-l="en">How to use FMTED</span><span data-l="ko">FMTED 사용법</span></h1>
+    <p class="lead">
+      <span data-l="en">Everything you need, from the first setup to updating. It works the same on Mac and Windows.</span>
+      <span data-l="ko">처음 설정부터 업데이트까지 필요한 것을 모두 담았어요. 맥과 윈도우 모두 같은 방법으로 써요.</span>
+    </p>
+    <div class="lang"><button data-set="ko" onclick="setLang('ko')">한국어</button><button data-set="en" onclick="setLang('en')">English</button></div>
+    <h2 class="must"><span data-l="en">Always in this order</span><span data-l="ko">꼭 이 순서로 해 주세요</span></h2>
+    <div class="flow" data-l="en">
+      <div class="st"><div class="n">1</div><div class="where">iPad · FM</div><div class="t">Save the game, close FM</div><div class="d">Save in FM Touch, then swipe FM away in the app switcher.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">Load and edit</div><div class="d">Click <b>Load</b>, edit players, then <b>Apply changes for this player</b>.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">Save to iPad</div><div class="d">Click <b>Save to iPad</b> at the top right. FM must still be closed.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">iPad · FM</div><div class="t">Open FM, load the game</div><div class="d">Open FM and load your latest career. Your changes are there.</div></div>
+    </div>
+    <div class="flow" data-l="ko">
+      <div class="st"><div class="n">1</div><div class="where">아이패드 · FM</div><div class="t">게임 저장하고 FM 끄기</div><div class="d">FM 터치에서 저장한 뒤, 앱 전환 화면에서 FM을 위로 밀어 꺼요.</div></div>
+      <div class="st"><div class="n">2</div><div class="where">FMTED</div><div class="t">불러와서 고치기</div><div class="d"><b>불러오기</b>를 누르고 선수를 고친 뒤 <b>이 선수 고친 내용 담기</b>를 눌러요.</div></div>
+      <div class="st"><div class="n">3</div><div class="where">FMTED</div><div class="t">아이패드에 저장</div><div class="d">오른쪽 위 <b>아이패드에 저장</b>을 눌러요. 이때도 FM은 꺼져 있어야 해요.</div></div>
+      <div class="st"><div class="n">4</div><div class="where">아이패드 · FM</div><div class="t">FM 켜서 게임 불러오기</div><div class="d">FM을 켜고 가장 최근 커리어를 불러오면 고친 내용이 들어가 있어요.</div></div>
+    </div>
+    <div class="warn" data-l="en">If FM is open while you click Save to iPad, FM can overwrite your changes when it saves. Close FM first, every time.</div>
+    <div class="warn" data-l="ko">FM이 켜진 채로 아이패드에 저장을 누르면, FM이 저장할 때 고친 내용을 덮어쓸 수 있어요. 매번 FM을 먼저 꺼 주세요.</div>
+    <nav class="toc">
+      <ol data-l="en">
+        <li><a href="#setup">First setup (once)</a></li>
+        <li><a href="#every">Every time you edit</a></li>
+        <li><a href="#find">Find your team and players</a></li>
+        <li><a href="#edit">Edit attributes, CA/PA, positions</a></li>
+        <li><a href="#contract">Contracts and injuries</a></li>
+        <li><a href="#faces">Add player faces</a></li>
+        <li><a href="#tactics">Add tactic files</a></li>
+        <li><a href="#ipad">Use FMTED from your iPad</a></li>
+        <li><a href="#update">Update to a new version</a></li>
+        <li><a href="#help">Problems and help</a></li>
+      </ol>
+      <ol data-l="ko">
+        <li><a href="#setup">처음 한 번 설정</a></li>
+        <li><a href="#every">고칠 때마다 하는 순서</a></li>
+        <li><a href="#find">내 팀과 선수 찾기</a></li>
+        <li><a href="#edit">능력치·CA/PA·포지션 고치기</a></li>
+        <li><a href="#contract">계약·부상</a></li>
+        <li><a href="#faces">선수 얼굴 넣기</a></li>
+        <li><a href="#tactics">전술 파일 넣기</a></li>
+        <li><a href="#ipad">아이패드에서 편집기 쓰기</a></li>
+        <li><a href="#update">새 버전으로 업데이트</a></li>
+        <li><a href="#help">문제가 생기면</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section id="setup">
+    <h2><span data-l="en">1. First setup (once)</span><span data-l="ko">1. 처음 한 번 설정</span></h2>
+    <div class="two">
+      <div class="card">
+        <h3 style="margin-top:0">Mac</h3>
+        <ol data-l="en">
+          <li>Unzip <b>FMTED for Mac</b> and move <b>FMTED</b> to your Applications folder, then open it.</li>
+          <li>An <b>FM</b> icon appears in the menu bar (top right) and the editor opens in your browser.</li>
+          <li>Connect your iPad with a cable, unlock it and tap <b>Trust</b>.</li>
+          <li>(Optional, to use it without a cable) In Finder, select your iPad and turn on <b>Show this iPad when on Wi-Fi</b>.</li>
+          <li>Click <b>Enter license</b> and paste the license key from your purchase email.</li>
+        </ol>
+        <ol data-l="ko">
+          <li><b>FMTED for Mac</b> 압축을 풀고 <b>FMTED</b>를 응용 프로그램 폴더로 옮긴 뒤 열어요.</li>
+          <li>화면 위쪽 메뉴 막대에 <b>FM</b> 아이콘이 생기고, 브라우저에 편집기가 열려요.</li>
+          <li>아이패드를 케이블로 연결하고, 잠금을 풀어 <b>신뢰</b>를 눌러요.</li>
+          <li>(선택, 케이블 없이 쓰려면) Finder에서 아이패드를 고르고 <b>Wi-Fi에 연결되었을 때 이 iPad 보기</b>를 켜요.</li>
+          <li><b>이용권 넣기</b>를 누르고 구매 메일에 있는 이용권 번호를 붙여 넣어요.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Windows (beta)</h3>
+        <ol data-l="en">
+          <li>Install <b>Apple Devices</b> from the Microsoft Store (or iTunes from apple.com).</li>
+          <li>Connect your iPad with a cable, unlock it and tap <b>Trust</b>. Open Apple Devices once and check your iPad shows up. (Optional: turn on <b>Show this iPad when on Wi-Fi</b> there.)</li>
+          <li>Unzip <b>FMTED for Windows</b> anywhere (e.g. Documents\FMTED) and run <b>FMTED.exe</b>. If SmartScreen appears, click <b>More info → Run anyway</b>. If the firewall asks, allow <b>Private networks</b>.</li>
+          <li>An <b>FM</b> icon appears in the system tray (bottom right) and the editor opens in your browser.</li>
+          <li>Click <b>Enter license</b> and paste your key.</li>
+        </ol>
+        <ol data-l="ko">
+          <li>Microsoft Store에서 <b>Apple Devices</b> 앱을 설치해요(또는 apple.com에서 iTunes).</li>
+          <li>아이패드를 케이블로 연결하고 잠금을 풀어 <b>신뢰</b>를 눌러요. Apple Devices를 한 번 열어 아이패드가 보이는지 확인해요. (선택: 거기서 <b>Wi-Fi에서 이 iPad 보기</b>를 켜요.)</li>
+          <li><b>FMTED for Windows</b> 압축을 아무 곳에나 풀고(예: 문서\FMTED) <b>FMTED.exe</b>를 실행해요. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크</b>를 허용해요.</li>
+          <li>화면 오른쪽 아래(시계 옆)에 <b>FM</b> 아이콘이 생기고, 브라우저에 편집기가 열려요.</li>
+          <li><b>이용권 넣기</b>를 누르고 이용권 번호를 붙여 넣어요.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="tip" data-l="en">Viewing players is free. Saving to the iPad, adding faces and adding tactics need the license. You only enter it once per computer.</div>
+    <div class="tip" data-l="ko">선수 보기는 무료예요. 아이패드에 저장하기, 얼굴 넣기, 전술 넣기는 이용권이 있어야 해요. 이용권은 컴퓨터마다 한 번만 넣으면 돼요.</div>
+  </section>
+
+  <section id="every">
+    <h2><span data-l="en">2. Every time you edit</span><span data-l="ko">2. 고칠 때마다 하는 순서</span></h2>
+    <ol data-l="en">
+      <li>In FM Touch on your iPad, <b>save your game</b>, then <b>fully close FM</b> (swipe it away in the app switcher).</li>
+      <li>Open the editor (click the FM icon → <b>Open editor</b>). Your latest save loads by itself. To pick another save, choose it at the top and click <b class="k">Load</b>.</li>
+      <li>Pick a player and change what you want.</li>
+      <li>Click <b class="k">Apply changes for this player</b>. Do this for each player you edit.</li>
+      <li>Click <b class="k">Save to iPad (tap with FM closed)</b> at the top right.</li>
+      <li>Open FM on the iPad and load your latest career.</li>
+    </ol>
+    <ol data-l="ko">
+      <li>아이패드 FM 터치에서 <b>게임을 저장</b>하고, <b>FM을 완전히 꺼요</b>(앱 전환 화면에서 위로 밀어 닫기).</li>
+      <li>편집기를 열어요(FM 아이콘 → <b>편집기 열기</b>). 가장 최근 세이브가 알아서 불러와져요. 다른 세이브는 위쪽에서 고른 뒤 <b class="k">불러오기</b>를 눌러요.</li>
+      <li>선수를 골라 원하는 것을 고쳐요.</li>
+      <li><b class="k">이 선수 고친 내용 담기</b>를 눌러요. 고친 선수마다 한 번씩 눌러요.</li>
+      <li>오른쪽 위 <b class="k">아이패드에 저장 (FM 끄고 누르기)</b>를 눌러요.</li>
+      <li>아이패드에서 FM을 켜고 가장 최근 커리어를 불러와요.</li>
+    </ol>
+    <div class="warn" data-l="en">Always close FM before you click Save to iPad. If FM is still open, it can overwrite your changes. FMTED keeps a backup of your save before every save, so nothing is lost.</div>
+    <div class="warn" data-l="ko">아이패드에 저장을 누르기 전에는 꼭 FM을 꺼 주세요. FM이 켜져 있으면 고친 내용을 게임이 덮어쓸 수 있어요. FMTED는 저장할 때마다 원래 세이브를 먼저 백업해 둬서 잃어버리지 않아요.</div>
+  </section>
+
+  <section id="find">
+    <h2><span data-l="en">3. Find your team and players</span><span data-l="ko">3. 내 팀과 선수 찾기</span></h2>
+    <img class="shot" src="list.jpg" alt="FMTED team list">
+    <ul data-l="en">
+      <li><b>Team picker</b> (top left): teams are shown as "team number · players · three best players", strongest first. Pick your team once and it is remembered as <b>My team</b>.</li>
+      <li>Your scouting <b>shortlists</b> are in the same picker.</li>
+      <li><b>Search box</b>: type 2+ letters of any player's name to find players from other clubs.</li>
+      <li>Click a column title (Name, Birth year, CA, PA, Face) to sort.</li>
+    </ul>
+    <ul data-l="ko">
+      <li><b>팀 고르기 칸</b>(왼쪽 위): 팀은 "팀 번호 · 인원 · 대표 선수 세 명"으로 보이고, 센 팀부터 나와요. 내 팀을 한 번 고르면 <b>내 팀</b>으로 기억돼요.</li>
+      <li>게임의 <b>영입 명단</b>도 같은 칸에 있어요.</li>
+      <li><b>검색 칸</b>: 선수 이름을 2글자 이상 치면 다른 구단 선수도 찾을 수 있어요.</li>
+      <li>위쪽 제목(이름·생년·CA·PA·얼굴)을 누르면 그 순서로 정렬돼요.</li>
+    </ul>
+  </section>
+
+  <section id="edit">
+    <h2><span data-l="en">4. Edit attributes, CA/PA, positions</span><span data-l="ko">4. 능력치·CA/PA·포지션 고치기</span></h2>
+    <img class="shot" src="player.jpg" alt="FMTED player editor">
+    <ul data-l="en">
+      <li>Change any attribute with <b>−</b> / <b>+</b> or type a number (1–20). Hidden attributes, feet and goalkeeping are there too.</li>
+      <li>Raising an attribute by 1 raises CA by 1. If CA goes above PA, PA rises too. You can also type CA, PA and height directly.</li>
+      <li><b>Role view</b>: pick a position and role to highlight its key attributes.</li>
+      <li><b>Position familiarity</b> (1–20, 20 = natural). To unlock a blocked position, type 20.</li>
+      <li><b>Copy another player's attributes</b>: type a player's name to fill in their values, check them, then apply.</li>
+      <li><b>Undo last change</b> and <b>Reset to original…</b> bring back earlier values.</li>
+    </ul>
+    <ul data-l="ko">
+      <li>능력치는 <b>−</b> / <b>+</b>를 누르거나 숫자(1~20)를 적어 바꿔요. 숨은 능력치, 발, 골키퍼 능력치도 있어요.</li>
+      <li>능력치를 1 올리면 CA도 1 올라가요. CA가 PA를 넘으면 PA도 같이 올라가요. CA·PA·키는 직접 적어도 돼요.</li>
+      <li><b>역할 보기</b>: 포지션과 역할을 고르면 그 역할의 핵심 능력치가 표시돼요.</li>
+      <li><b>포지션 익숙함</b>(1~20, 20 = 주 포지션). 막힌 포지션을 열려면 20을 적어요.</li>
+      <li><b>다른 선수 능력치 가져오기</b>: 선수 이름을 치면 그 선수 값이 채워져요. 확인한 뒤 담기를 눌러요.</li>
+      <li><b>방금 것 되돌리기</b>와 <b>처음 상태로…</b>로 예전 값으로 돌아갈 수 있어요.</li>
+    </ul>
+    <div class="tip" data-l="en">A player marked 🔒 is in a match squad that was being picked when the game was saved. Play the match in FM, save again, and you can edit them.</div>
+    <div class="tip" data-l="ko">🔒 표시 선수는 경기 전 팀 선택 중에 저장된 경기 명단에 있는 선수예요. FM에서 경기를 치르고 다시 저장하면 고칠 수 있어요.</div>
+  </section>
+
+  <section id="contract">
+    <h2><span data-l="en">5. Contracts and injuries</span><span data-l="ko">5. 계약·부상</span></h2>
+    <img class="shot" src="apply-face.jpg" alt="Apply changes and face buttons">
+    <ul data-l="en">
+      <li><b>Contract</b>: change the expiry date, weekly wage and minimum release fee. A release clause can't be created for a player who doesn't have one.</li>
+      <li><b>Injury</b>: if a player is injured, an Injury box appears. Click <b>Heal injury</b>, then Save to iPad.</li>
+    </ul>
+    <ul data-l="ko">
+      <li><b>계약</b>: 계약 만료일, 주급, 최소 방출 금액을 고칠 수 있어요. 방출 금액 조항이 없는 선수에게 새로 만들 수는 없어요.</li>
+      <li><b>부상</b>: 부상 중인 선수는 부상 칸이 나와요. <b>부상 없애기</b>를 누른 뒤 아이패드에 저장해요.</li>
+    </ul>
+  </section>
+
+  <section id="faces">
+    <h2><span data-l="en">6. Add player faces</span><span data-l="ko">6. 선수 얼굴 넣기</span></h2>
+    <ol data-l="en">
+      <li>At the bottom of a player, next to <b>Face</b>, click <b>Choose photo folder</b> once and pick a folder of face photos on your computer (subfolders become groups).</li>
+      <li>Click <b>Browse photos</b> to pick one, <b>Auto-pick</b> to let FMTED choose, or <b>Choose a photo</b> to use a single image.</li>
+      <li>Tap the photo to zoom and move it, then apply. The face goes onto the iPad right away. Restart FM to see it.</li>
+      <li><b>Remove photo</b> puts the original face back.</li>
+    </ol>
+    <ol data-l="ko">
+      <li>선수 화면 아래쪽 <b>얼굴</b> 옆에서 <b>내 사진 폴더 고르기</b>를 한 번 눌러 컴퓨터의 얼굴 사진 폴더를 골라요(하위 폴더는 묶음으로 나와요).</li>
+      <li><b>사진 보며 고르기</b>로 직접 고르거나, <b>알아서 골라 주기</b>, 사진 한 장은 <b>사진 하나 골라 넣기</b>를 눌러요.</li>
+      <li>사진을 누르면 확대·이동해서 자리를 잡을 수 있어요. 고르면 바로 아이패드에 들어가고, FM을 껐다 켜면 보여요.</li>
+      <li><b>사진 빼기</b>를 누르면 원래 얼굴로 돌아가요.</li>
+    </ol>
+    <div class="tip" data-l="en">Your face choices are remembered on your computer, so they stay after you reload a save or update FMTED.</div>
+    <div class="tip" data-l="ko">고른 얼굴 기록은 컴퓨터에 따로 저장돼서, 세이브를 다시 불러오거나 FMTED를 업데이트해도 그대로 남아요.</div>
+  </section>
+
+  <section id="tactics">
+    <h2><span data-l="en">7. Add tactic files</span><span data-l="ko">7. 전술 파일 넣기</span></h2>
+    <img class="shot small" src="tactic.jpg" alt="Add tactic window">
+    <ol data-l="en">
+      <li>Click <b class="k">Add tactic</b> at the top.</li>
+      <li>Choose <b>Tactics</b> or <b>Set Pieces</b>, then pick one or more <code>.fmf</code> files.</li>
+      <li>Click <b>Add to iPad</b>. Restart FM and the tactic shows up in Import Tactic.</li>
+    </ol>
+    <ol data-l="ko">
+      <li>위쪽 <b class="k">전술 넣기</b>를 눌러요.</li>
+      <li><b>전술</b> 또는 <b>세트피스</b>를 고르고, <code>.fmf</code> 파일을 골라요(여러 개도 돼요).</li>
+      <li><b>아이패드에 넣기</b>를 눌러요. FM을 다시 켜면 전술 불러오기에 보여요.</li>
+    </ol>
+  </section>
+
+  <section id="ipad">
+    <h2><span data-l="en">8. Use FMTED from your iPad</span><span data-l="ko">8. 아이패드에서 편집기 쓰기</span></h2>
+    <p data-l="en">You can edit right on your iPad. FMTED still runs on your computer, and you open the editor in iPad Safari.</p>
+    <p data-l="ko">아이패드에서 바로 고칠 수도 있어요. FMTED는 컴퓨터에서 켜 두고, 편집기를 아이패드 Safari로 여는 방식이에요.</p>
+    <ol data-l="en">
+      <li>Keep FMTED running on your computer. The computer must stay on (not asleep) and be on the <b>same Wi-Fi</b> as the iPad.</li>
+      <li>Find the editor address: on Mac, click the FM icon in the menu bar; on Windows, right-click the FM tray icon. It looks like <code>http://192.168.0.10:8765</code>.</li>
+      <li>Type that address into <b>Safari on the iPad</b>. (Tip: add it to your Home Screen.)</li>
+      <li>Edit the same way as on the computer. Before <b>Save to iPad</b>, swipe FM closed on the iPad.</li>
+    </ol>
+    <ol data-l="ko">
+      <li>컴퓨터에서 FMTED를 켜 두세요. 컴퓨터는 잠자기 상태가 아니어야 하고, 아이패드와 <b>같은 Wi-Fi</b>에 있어야 해요.</li>
+      <li>편집기 주소 확인: 맥은 메뉴 막대의 FM 아이콘을 누르고, 윈도우는 FM 아이콘을 오른쪽 클릭해요. <code>http://192.168.0.10:8765</code> 같은 주소가 보여요.</li>
+      <li>그 주소를 <b>아이패드 Safari</b>에 입력해요. (팁: 홈 화면에 추가해 두면 편해요.)</li>
+      <li>컴퓨터와 똑같이 고치면 돼요. <b>아이패드에 저장</b>을 누르기 전에 아이패드에서 FM을 위로 밀어 꺼 주세요.</li>
+    </ol>
+    <div class="tip" data-l="en">If Windows Firewall asked when you first ran FMTED, it must be allowed for Private networks, or the iPad can't open the editor.</div>
+    <div class="tip" data-l="ko">윈도우는 처음 실행할 때 방화벽 창에서 <b>개인 네트워크</b>를 허용해야 아이패드에서 편집기가 열려요.</div>
+  </section>
+
+  <section id="update">
+    <h2><span data-l="en">9. Update to a new version</span><span data-l="ko">9. 새 버전으로 업데이트</span></h2>
+    <p data-l="en">From version 1.1, a green <b>⬆ Get new version</b> button appears at the top of the editor when an update is out.</p>
+    <p data-l="ko">1.1 버전부터는 새 버전이 나오면 편집기 위쪽에 초록색 <b>⬆ 새 버전 받기</b> 버튼이 떠요.</p>
+    <ol data-l="en">
+      <li>Click the button (or go to <a href="https://gumroad.com/library">gumroad.com/library</a>) and download the new file.</li>
+      <li>Quit FMTED (FM icon → <b>Quit FMTED</b>).</li>
+      <li>Mac: replace FMTED in Applications with the new one. Windows: unzip the new folder and run FMTED.exe from it.</li>
+    </ol>
+    <ol data-l="ko">
+      <li>버튼을 누르거나 <a href="https://gumroad.com/library">gumroad.com/library</a> 에서 새 파일을 받아요.</li>
+      <li>FMTED를 꺼요(FM 아이콘 → <b>FMTED 끝내기</b>).</li>
+      <li>맥: 응용 프로그램의 FMTED를 새것으로 바꿔요. 윈도우: 새 폴더 압축을 풀고 그 안의 FMTED.exe를 실행해요.</li>
+    </ol>
+    <div class="tip" data-l="en">Your license, My team and face choices are kept. You don't need to enter the license again.</div>
+    <div class="tip" data-l="ko">이용권, 내 팀, 얼굴 기록은 그대로 남아요. 이용권을 다시 넣지 않아도 돼요.</div>
+  </section>
+
+  <section id="help">
+    <h2><span data-l="en">10. Problems and help</span><span data-l="ko">10. 문제가 생기면</span></h2>
+    <ul data-l="en">
+      <li><b>My iPad or saves don't show up</b>: unlock the iPad, check the cable, and make sure it shows in Finder (Mac) or Apple Devices (Windows). Click <b>↻ Refresh</b>.</li>
+      <li><b>Only a few teams in the picker</b>: update to version 1.1 or later.</li>
+      <li><b>My changes aren't in the game</b>: make sure you clicked Apply changes, FM was fully closed when you clicked Save to iPad, and you loaded the latest career.</li>
+      <li><b>Still stuck?</b> Reply to the email you got from FMTED after buying, and I'll help.</li>
+    </ul>
+    <ul data-l="ko">
+      <li><b>아이패드나 세이브가 안 보여요</b>: 아이패드 잠금을 풀고, 케이블을 확인하고, Finder(맥)나 Apple Devices(윈도우)에 아이패드가 보이는지 확인해요. 그다음 <b>↻ 새로고침</b>을 눌러요.</li>
+      <li><b>팀 고르기 칸에 팀이 몇 개만 나와요</b>: 1.1 이상으로 업데이트해 주세요.</li>
+      <li><b>고친 게 게임에 안 보여요</b>: 담기를 눌렀는지, 아이패드에 저장할 때 FM이 완전히 꺼져 있었는지, 가장 최근 커리어를 불러왔는지 확인해요.</li>
+      <li><b>그래도 안 되면</b> 구매 뒤 FMTED에서 받은 메일에 답장해 주세요. 바로 도와드릴게요.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span data-l="en">FMTED is an unofficial fan-made tool, not affiliated with Sports Interactive or SEGA. Your save never leaves your computer and iPad.</span>
+    <span data-l="ko">FMTED는 팬이 만든 비공식 도구로, Sports Interactive·SEGA와 관계없어요. 세이브는 내 컴퓨터와 아이패드 밖으로 나가지 않아요.</span>
+    · <a href="../">FMTED</a>
+  </footer>
+</div>
+</body>
+</html>
